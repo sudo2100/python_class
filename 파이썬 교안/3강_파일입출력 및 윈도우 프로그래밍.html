@@ -251,19 +251,22 @@
   <div class="block">
     <span class="tag ex">💡 예제 — 다중 try ~ except</span>
 <pre><code><span class="kw">try</span>:
-    num = <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">"숫자 입력: "</span>))
-    <span class="fn">print</span>(<span class="st">"10 ÷ 입력값 ="</span>, <span class="nu">10</span> / num)
-<span class="kw">except</span> ValueError:
-    <span class="fn">print</span>(<span class="st">"숫자만 입력하세요!"</span>)
+  num = <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">"Enter a number: "</span>))
+  <span class="fn">print</span>(<span class="nu">10</span> / num)
 <span class="kw">except</span> ZeroDivisionError:
-    <span class="fn">print</span>(<span class="st">"0으로 나눌 수 없습니다!"</span>)</code></pre>
+  <span class="fn">print</span>(<span class="st">"0으로 나눌 수 없습니다."</span>)
+<span class="kw">except</span> ValueError:
+  <span class="fn">print</span>(<span class="st">"숫자만 입력하세요"</span>)</code></pre>
     <div class="result"><b>실행 예시</b>
-숫자 입력: 0
-0으로 나눌 수 없습니다!
+Enter a number: 4
+2.5
 
-숫자 입력: abc
-숫자만 입력하세요!</div>
-    <div class="note"><b>다중 except</b> <code>except</code>를 여러 개 두면 <b>예외 종류별로</b> 다르게 대응할 수 있습니다. 모두 잡고 싶으면 <code>except Exception as e:</code>를 씁니다.</div>
+Enter a number: 0
+0으로 나눌 수 없습니다.
+
+Enter a number: abc
+숫자만 입력하세요</div>
+    <div class="note"><b>다중 except</b> <code>except</code>를 여러 개 두면 <b>예외 종류별로</b> 다르게 대응할 수 있습니다. <code>0</code>을 넣으면 <code>ZeroDivisionError</code>, 숫자가 아닌 <code>abc</code>를 넣으면 <code>int()</code>에서 <code>ValueError</code>가 발생합니다. 모두 잡고 싶으면 <code>except Exception as e:</code>를 씁니다.</div>
   </div>
 
   <div class="block">
@@ -409,25 +412,99 @@ f.<span class="fn">close</span>()</code></pre>
 
   <div class="block">
     <span class="tag ex">💡 예제 — 구구단 쓰기 · 리스트 쓰고 읽기</span>
-<pre><code><span class="cm"># 구구단(2단) 파일에 쓰기</span>
-<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"gugu.txt"</span>, <span class="st">"w"</span>, encoding=<span class="st">"utf-8"</span>) <span class="kw">as</span> f:
-    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nu">1</span>, <span class="nu">10</span>):
-        f.<span class="fn">write</span>(f<span class="st">"2 x {i} = {2*i}\n"</span>)
+<pre><code><span class="cm"># 구구단 - 한 단</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"gugu.txt"</span>, <span class="st">'w'</span>, encoding=<span class="st">"utf-8"</span>) <span class="kw">as</span> f:
+  <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nu">1</span>, <span class="nu">10</span>):
+    f.<span class="fn">write</span>(<span class="st">f"2 x {i} = {2 * i}\n"</span>)
+
+<span class="cm"># 구구단 전체</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"gugudan.txt"</span>, <span class="st">'w'</span>, encoding=<span class="st">"utf-8"</span>) <span class="kw">as</span> f:
+  <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nu">2</span>, <span class="nu">10</span>):
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(<span class="nu">1</span>, <span class="nu">10</span>):
+      f.<span class="fn">write</span>(<span class="st">f"{i} x {j} = {i * j}\n"</span>)
+    f.<span class="fn">write</span>(<span class="st">'\n'</span>)
 
 <span class="cm"># 리스트를 저장하고 다시 리스트로 읽기</span>
-fruits = [<span class="st">"사과"</span>, <span class="st">"바나나"</span>, <span class="st">"포도"</span>]
-<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"fruits.txt"</span>, <span class="st">"w"</span>, encoding=<span class="st">"utf-8"</span>) <span class="kw">as</span> f:
-    <span class="kw">for</span> fruit <span class="kw">in</span> fruits:
-        f.<span class="fn">write</span>(fruit + <span class="st">"\n"</span>)
+fruits = [<span class="st">"사과"</span>, <span class="st">"감"</span>, <span class="st">"토마토"</span>]
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"fruits.txt"</span>, <span class="st">'w'</span>, encoding=<span class="st">"utf-8"</span>) <span class="kw">as</span> f:
+  <span class="kw">for</span> fruit <span class="kw">in</span> fruits:
+    f.<span class="fn">write</span>(fruit + <span class="st">'\n'</span>)
 
-<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"fruits.txt"</span>, <span class="st">"r"</span>, encoding=<span class="st">"utf-8"</span>) <span class="kw">as</span> f:
-    lines = [line.<span class="fn">strip</span>() <span class="kw">for</span> line <span class="kw">in</span> f]
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"fruits.txt"</span>, <span class="st">'r'</span>, encoding=<span class="st">"utf-8"</span>) <span class="kw">as</span> f:
+  <span class="cm"># print(f.read()) # 모두 읽기</span>
+  <span class="cm">&#x27;&#x27;&#x27;
+  lines = []
+  for line in f:
+    lines.append(line.strip())
+  &#x27;&#x27;&#x27;</span>
+  lines = [line.<span class="fn">strip</span>() <span class="kw">for</span> line <span class="kw">in</span> f]
+
 <span class="fn">print</span>(lines)</code></pre>
     <div class="result"><b>실행 결과</b>
-['사과', '바나나', '포도']</div>
+['사과', '감', '토마토']</div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin:10px 0">
+      <div class="result" style="flex:1 1 180px;margin:0"><b>gugu.txt</b>
+2 x 1 = 2
+2 x 2 = 4
+…
+2 x 9 = 18</div>
+      <div class="result" style="flex:1 1 180px;margin:0"><b>gugudan.txt</b>
+2 x 1 = 2
+…
+2 x 9 = 18
+<span style="color:#8b97a7">(빈 줄)</span>
+3 x 1 = 3
+…
+9 x 9 = 81</div>
+      <div class="result" style="flex:1 1 140px;margin:0"><b>fruits.txt</b>
+사과
+감
+토마토</div>
+    </div>
+    <table>
+      <tr><th style="width:42%">코드</th><th>뜻</th></tr>
+      <tr><td><code>for i … for j …</code> + <code>f.write('\n')</code></td><td>2~9단을 이중 반복으로 쓰고, 한 단이 끝날 때마다 <b>빈 줄</b>을 넣어 구분</td></tr>
+      <tr><td><code>f.write(fruit + '\n')</code></td><td>리스트 항목을 <b>한 줄에 하나씩</b> 저장 (<code>\n</code>이 줄바꿈)</td></tr>
+      <tr><td><code>[line.strip() for line in f]</code></td><td>한 줄씩 읽으며 끝의 <code>\n</code>을 지워 다시 <b>리스트</b>로 — 주석 속 <code>for</code> + <code>append()</code> 코드를 한 줄로 줄인 리스트 내포</td></tr>
+    </table>
   </div>
 
   
+
+  <div class="block">
+    <span class="tag lab">✏️ 실습문제</span>
+    <div class="lab-box">
+      <h4>실습 3-1. 단어 목록 파일</h4>
+      <div class="req">영어 단어 리스트를 <code>word.txt</code>에 한 줄씩 저장하고, 다시 읽어 리스트로 저장하고 출력하세요.</div>
+      <details class="answer"><summary>정답 보기</summary><div class="body">
+<pre><code><span class="cm"># 단어 파일 만들기</span>
+words = [<span class="st">"python"</span>, <span class="st">"programming"</span>, <span class="st">"challenge"</span>, <span class="st">"developer"</span>, <span class="st">"algorithm"</span>]
+<span class="kw">try</span>:
+    <span class="kw">with</span> <span class="fn">open</span>(<span class="st">"typing_game/word.txt"</span>, <span class="st">"w"</span>) <span class="kw">as</span> f:
+        <span class="kw">for</span> word <span class="kw">in</span> words:
+            f.<span class="fn">write</span>(word + <span class="st">"\n"</span>)
+<span class="kw">except</span> FileNotFoundError :
+    <span class="fn">print</span>(<span class="st">"파일이 존재하지 않습니다."</span>)
+
+<span class="kw">try</span>:
+    <span class="kw">with</span> <span class="fn">open</span>(<span class="st">"typing_game/word.txt"</span>, <span class="st">"r"</span>) <span class="kw">as</span> f:
+        <span class="cm"># strip() 메서드를 사용하여 각 줄의 공백 제거</span>
+        word_list = [line.<span class="fn">strip</span>() <span class="kw">for</span> line <span class="kw">in</span> f]
+<span class="kw">except</span> FileNotFoundError :
+    <span class="fn">print</span>(<span class="st">"파일이 존재하지 않습니다."</span>)
+
+<span class="cm"># print(word_list)  # 단어 리스트 출력</span>
+<span class="kw">for</span> word <span class="kw">in</span> word_list:
+    <span class="fn">print</span>(word)  <span class="cm"># 단어 하나씩 출력</span></code></pre>
+        <div class="result">python
+programming
+challenge
+developer
+algorithm</div>
+      </div></details>
+    </div>
+    
+  </div>
 
   <div class="block">
     <span class="tag ex">💡 예제 — 영어 타자 게임 (파일 + random + time)</span>
@@ -466,40 +543,6 @@ developer
 algorithm</div>
   </div>
 
-  <div class="block">
-    <span class="tag lab">✏️ 실습문제</span>
-    <div class="lab-box">
-      <h4>실습 3-1. 단어 목록 파일</h4>
-      <div class="req">영어 단어 리스트를 <code>word.txt</code>에 한 줄씩 저장하고, 다시 읽어 리스트로 저장하고 출력하세요.</div>
-      <details class="answer"><summary>정답 보기</summary><div class="body">
-<pre><code><span class="cm"># 단어 파일 만들기</span>
-words = [<span class="st">"python"</span>, <span class="st">"programming"</span>, <span class="st">"challenge"</span>, <span class="st">"developer"</span>, <span class="st">"algorithm"</span>]
-<span class="kw">try</span>:
-    <span class="kw">with</span> <span class="fn">open</span>(<span class="st">"typing_game/word.txt"</span>, <span class="st">"w"</span>) <span class="kw">as</span> f:
-        <span class="kw">for</span> word <span class="kw">in</span> words:
-            f.<span class="fn">write</span>(word + <span class="st">"\n"</span>)
-<span class="kw">except</span> FileNotFoundError :
-    <span class="fn">print</span>(<span class="st">"파일이 존재하지 않습니다."</span>)
-
-<span class="kw">try</span>:
-    <span class="kw">with</span> <span class="fn">open</span>(<span class="st">"typing_game/word.txt"</span>, <span class="st">"r"</span>) <span class="kw">as</span> f:
-        <span class="cm"># strip() 메서드를 사용하여 각 줄의 공백 제거</span>
-        word_list = [line.<span class="fn">strip</span>() <span class="kw">for</span> line <span class="kw">in</span> f]
-<span class="kw">except</span> FileNotFoundError :
-    <span class="fn">print</span>(<span class="st">"파일이 존재하지 않습니다."</span>)
-
-<span class="cm"># print(word_list)  # 단어 리스트 출력</span>
-<span class="kw">for</span> word <span class="kw">in</span> word_list:
-    <span class="fn">print</span>(word)  <span class="cm"># 단어 하나씩 출력</span></code></pre>
-        <div class="result">python
-programming
-challenge
-developer
-algorithm</div>
-      </div></details>
-    </div>
-    
-  </div>
 </section>
 
 <section class="module" id="f-m4">
@@ -532,6 +575,12 @@ algorithm</div>
     dst.<span class="fn">write</span>(data)
 
 <span class="fn">print</span>(<span class="st">"복사 완료, 크기:"</span>, <span class="fn">len</span>(data), <span class="st">"바이트"</span>)</code></pre>
+    <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;margin:12px 0">
+      <div style="text-align:center"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAExAVADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1cUtFH40AFFHFFAxG6VGe9Snmo2FICM1HUpqNhjpTEhh6000800igojNFOwKTBpgC9KkFNAFOFAMcKkXpUYHNSjpTJFFLQBRQAUlLR+FACUUYpfwoAB0pRSUoFAIUU+mgeop1BYCiijGaTJbCl4zRjHpSfjSEKcdKO1J3paQxjZ71G3WpWGaiYUIZE3eo2qZhxUbCmBC/Won6VM49Khf7tAELVA9WHFQOOKQETdKhapnqJhQB1wpePekAp1MkQ4pDTqQ0AN6GmsR6U+mOKAGGmN0p9NamBGaaacwwaaaB3Ez7UlBophcUU4GminCgQ9KeDTVGBThQA4UufakFL2oAKTrSijFACUtOCZoK0AmNz7UoIHakIxRigdx+6lpgp4oC4opfwooA96Qg+tGBRRSATIpKU0lAATioiaeRmmEYpDGP0NRN0qRxxUbUwI3qJulSvUTdKBkL1A9TtUMnWkBC5HeoiRnpUknXNRNQB14opKKZI7mkoyaQ0AKTUb9KdTDnmgBrGmFhSmozQApPemE0GmtntTuOwEj1pMj1ptJmmOxKpFOBqGnoaAsTK3apFNQjrUqigkcMUuaTFFAC5pysPSozSZoAsBh2pCwzUINBNADy2aTNIKKAH7jTgaZTloGkOzRmgUGkxC0lAoNIBM0GihqAG5xTCaeelRtSGiNiRUbGnvUbUxkbGo2NPamN0oAhbvULmpn6mq70AROfzqJqkccmomNIDsO1FMDcU4GmSLRRRQACmN3p2eKYxpDI271GalNNOKYiMimmnNTGOKZSGN1ptKTmmZphceKenSowaep7UDJk61MOBVdD0qZeRQQPpe1MJxRuoAU4ppOKQtz1phYUAP3CnA1Bup4PNAEopaj304NQBIO1PFRA09GoAkpDRmgnBxQACkozRUgFBozQOtACEE1GwqRzTDSKImHWomHNTN3qI0XCxC3WmGpH61GxwKAIJMCq7VPLVdjQBFIeTUDnmpZDUDHmgDrA4NPyarI1Sq2aZJMpp24VDmkL+lAErMKjLCmF6Yzc0ASMw70wtmoyw9aYWoAex4PNRlqQn3phIpgKT70zdTWb3pMimBIrU8HHeoGdUXe7BQO5qRTlcg5oAnR6lV+OtVV61ID70ATlvems+O9M3D1pGNACl+c5pjP701zjpUW6gCfd705X96rZ96wtR8VWNnfJarulJPzspGB9OefwoA6jzKcH96qRSCSNZFOQwyMVKjUgLIb3p6vUANPSmBYBzSk5xTF6UvagBc0gamk03d7VIXJt9JnnOaYDmikMeT700mkpCcUhpiMeKic4pWNRO2aBjXOTUch+WlZuaic8c0xEUrZ61A5xUkhqFzQBGxzULdalNRNQB0UZ4qZWA61URjUqtmi5JOzccU3NMyaTJouA5mwaYzU1jk80wg0wHE0xnFKQe1MZT6U0INwzSE5pVU9adtz2ouBCaFHtU4j9qesR9KLhYzdXtTd6TdWwXcZImUD1OOK878KeNI9Dt1s9ZnY2EbbBcM242/ONr98e56d69aEVeMeM9JNt4i1GNIldJJS+wpkFWHTpVpNrQTfK9T120mhuoUmt5UljcbldGBBHqDVhU4r5isNc8SfD29a+0GSW+0Tdm505yX+zc849F9x+Nez/AA8+K3hLxdF5aX0VjejGbe5cIW/3c9aVrq6DmtoztivoKQggdKlhmtpgTDPFJj+6wNR3V5YW5AuL21hJ6CSVVzj6mlYdyJ6iIPpT01HSZVLR6nYuoOCVnQ4P51keKPEOnaTYXDi6iedEyqqwPJ6U7W3Fucz8RPEzW0n9j2LkTOP3rDsPTNeZeJnuLR42LMHfrz1rb0W3k1PVWvJykkzMXHmMBk1n+MPtR1MJdMNi/wAOPl/Cs2m05MvrY9d+HF+dR8LWsztudRsY/SumUd8VxPwSjz4dmIfcvnHFegCPFNbCZGoOKkRaeEGKkVRjNMBAOOlBqUUjAUrgVznPFNORxUpFNIGKVwGDilLcUN1pp461Ldihd1NLcUhIz1qMsPWpuAO1ROetKxyetIaOYaTImPc1E5qVhz1qNhRzBZkL+1QnNTsKYVBp8wWZAajKmrDKKaFFHMgszVU1Kj9qqBsd6erYpNiSuWQ59aXdnrVdWJNSg8daEw5RxGaTbTl6U4AmqTFYjINHPpU4QntT1hPpVBYgVSRipAnbFWEhNSLCfSi4WK6rinKhz0q0sBx0qRYD6UXCxUEfNeVfGKA2viSwvIrue3EkJ87YOGAOB+NeyrBx0FeM/tMxXAtdM8lNgy2JducH0B7GrhKzJnG6OHv72COVrm1vI3kGeNnX1HTn0NcHr/hXTtTM2s6BGtpdxZeayRSUI/vp6e61ueG47rXWaANeFoPleaWUkn/CreqaHptlfwyR37xyqPnRR1OPbircW/eRkmvhZw9hqOvRW+QblIVYLvBKj3H1pNTuFW9+zSzM82TkZyRxxS+Op757IQ26sqmXc4ZcYCngegX+dZ2oW8sepBjbnzJYROWXPLkfLj2zXTDEOKsck8Mpu7J1tbl7Yy2hDuzGPDNtII5P1rvPDMbjQbTTQCLo5dwT95yeP04rz+4/ta3l0qa3jZJUbzZIY8k7WIJJ5yVNeoaBdW8E8N15O4RZaMMSxGfc9utY1qspqz2NqFCNN3W5qWNy2m28juy28qjnDbdx/Dr+dcxHq9nqd+019duYGJAfIBQ13tlpmjaxfPfNdSROyFRDnABIPJGeevevKtV0ltF1+4trlI2iZiYTyVcZ6n35rmnFpHfTa1ue+fAuSUw6pYGILFayIEYZw+Rnd+NeliPnpXE/ASSS/wDDkk8irlNsW7HLADgn8K9HNsM9KLWIbuzP2e1KVwelXjB7Uwxe1AWKqigjNWPK9qPLHpSHZFNwcVGynvV1o+eBTGhOKTuBRbpTCOM1caI+lMMRqWmNW6lMimFcmrhhyaaYeeamzKsioy0xlI4q/wCT7U0w89KXKyjOKEVGymtFoPamNB7CiwaGdsNIUNXzD7Unke1HKw0KHl805YqvCDnpThB7U+VgUwh9KeqGrKQnHSpBCfSr5SU0VQpqVEyKsJBzzViKHtRyBzIrJHntU8UPqKtxwCrMUODVqJncqR2/fFTpbj0q6kAwDUyxCnYOYoLb+1SJBzjFX1ixTxGPSiwuYoiCpFg9quhAKeEFFg5imsFefftCafbz/Da7eZW3RMrIyj7pr1AKK5v4m6edQ8D6pbqMnyS2PXHNOK1FLVHxz4aOoRadJDBujmZ8NJgZIPuRmtDWZLfQtLe6vxNes+Nx2Dg/X2rPtdUsklvFupNiGXYqAEsCB9Oa6S31OW5tH0uy8P8A2y5hVXke4mWJMMOAAVLH8RW/K72ME1a5h3mm2usX+k2F2FaHUYzKqqTuCgEryOTjnP4VLpXhG61LQob1TI8UChFdRuYhGb5hn8eP8a6LTJov7c0u4l0iOxvLO3lTyI3DrIjY5VgByMHjAPNfRXwl8J6G/gCL7PH5yXJZyXHI3HOPaqpqMndk1JOK0PkS/wBGtEs7nxJfozQrdpa2IBOSRwcng4znitZ9Xj0nX10G4s5H3orF4hkoD6+ley/FjwDY6T4Ye2nHlWFtdpe7sHJKvnaMd2Jx+NcXBH4ivNYOo6f4X0gQqBIIby6IncdjkD5fpz9aym4xfK2awTauYWsabMsIuNPkcSA+YqlSCx9CPWsTX4Z9RSB7gO7Qg/J8u4HuDxkCuz168j1mO31G7spdKQsVkRFLxh1OCC4B/Misc3ITW2nBjlgZQoePnIx1Oay8jQ9r/ZxtLxfBLS3MXlpJKfLU9cDivTjCO9eU/Cz4geH9L0xNF1FpLWYNlJGTKMD7/wCNetwzQ3MQlhkV0YZDKcgitJRaZKZVaL2qN4hnpV1gKjYVNirlMw+1NaH2q2wxTD1o5QTKvkj0ppiHpVqmt1pco7lN4h6VH5Q9KuSD86h/CjlC5WaMDtUflrVp8DrUfFPlC5EIxQY+alFHGaXKPmIDEPSmGMd8VZOKjcAGlyDUiu0YpvlipTyaa2RVKAcwzYB2owPShm96aXxRyC5iysGO1O8o+lXfLFKErRQI50UliOelSxx4PSrHl/SnBaOQnnEiSp0QZxTUGD0qZM8cCnyC5yRFz3qVVFMTgVKDxRyBzi4pyikU8U4Z9KOQOcXFOA5oBpaXIHMKBTLhQ8DoQpDKQQRkGngjGDTJsmNlVsEg4NPkHznwx4mWTQ/Ft7q6QF4rW6ZGjjTOAWOTz+FaMvijTW1f+3tIkFylzCsV3ayHy5QV6MoPGR3FWPi/a6x4f8T3tvFDC4e4MgLoQrg8kda5vwvoepavrK25sXSKZ8OzMGCA9jgZ/LNaVIqXu9zng+VXNPWNT1CGXS9ZXR7iy0m2uVDTyMF3luNoGckYJr7L+DIji8JWiL/q5F8xMeh5rgLD4K+EpvB1vp1+1z5COJ3jEvyuw9cgkD6V1vh7xbounW62VrcQRwwful+cY47VcaSpQsJS9rLQ5H9r2e+ubPQfDOkqxvtQuQ8I6K7ocqufrzz6V5RquveK9JdLHU/DB0rVhEI3lmmRo/8AfG1txHU4x+NfYOh3Wla/bpeoLW5MZ+U4DbT7elYnxT8H6VrukzTy6dFJdJGdsiKBJ9AcVzzpRqNXN1NwR8gXXjZY9LtfDGiWF7dTM5WWdkCeaxOWbrnGfasLU9K1vT989kxKQEF42yQQf14rd8TWmueGZryTT9NgkeFsCaULHIgPYEA7jVrw7LrXio2OlrphRJ8NcSurFuPcdKl3TsXuiTWLO9i0Sx1WUrEzKBINmC1afwx+KOoeH9Y/s29PnaXNLtjMjksg9R6D2xXQ/FbSJNK0e1VpwYYI/wB7noCB6V4f5NzBfNe3D+UZn8yNfvgZ6fMSMCuqUbaHJ7TW6PuSxvbe/tY7m1lSWJxkMpyKmYjHpXxvpPxW8Z+Co5NN02e1lgkOVS4i3+UT754/GsXV/jN4/v3C3utXIQn5o4wsY/DaBUqncp4hJ2PtsyoWxuXP1pCe9fGmi+PPFcNx5qaheKSMojSbs/UHH6Zr0Lwr8ZdeBEOo2iXJj/1gU4YD1z0/lRyIcayep9DMw9KZuxXHeEviHoHiCIeXcrbz94pjtYfn1rqPPjYZRww9Qc0uVGnOSu+aiao2l680xpQKOUOccx5NMzUbS0xpTT5RcxMWApDIKqtMRUbTH1o5QUy5vHpUZkFVDOfWo2n460uRD5y20g+lRNIPWqbzk96ief3p8o+dltpR61G0o9apPMepNRNP70coc7O4BBp4YVQE3vSib3p2M+axf3CjcKpLOPWgze9PlJ5i8HApwkFUBN70qzD1p8ouY0lkHrUquDWakme9Txye9JoOYvBqkV6qJIOBmpkYZxmlYalqWA2aduFQ596M+9BRMWGKYXqMmkJosLmPP/ix4Ui1uA3KxqZAMElQcfnXmvgvTNS8O+II450Mtozj5lH3ee4/+vX0JcKskbI3IIrj9b0tIpC6AfhXRTgp2fVHPUm4+jE8T+LksES0MVs8c6FWaWR4xgjnGFOa+TviT4YvdG8Rx3OgarLLpmpThHUXGfIcnofb0NfR2oxo4EU43KOmeorLl8P6TMQZwZATxkjg/Ss61OUpb6GlGcIxs0dz8BrWy8H+GbXTrKVL1rnEl1dSTksTjsADx+VeoX2pxfYyQdxPT5SM14lp1rBp20Qz3EmMbIlbj8fSu60KeeeMCZdqj+FjWcafL1uaVJ8z0MfxH4Ql8RXfnLMYmLc7ow3Hsa3dA8NaT4bti8MYaYj55H6k1vPNHFEGLqo9TXnnxJ8Rx2llJbxzRtI/A2vyPfGDn9auME3dmUqjtynI/GnV0vQ9myKkUZJZkkMm8emBgD8TXz1fWUc1+X89TCwJxg5C49M4H5n6V0/jLUpJ9sVl5Eu5syTxyKB9DgYB+tcdLHYWMn2m9ZYpZRuxGrEH3BPB9yBSnK7BQsjN1eCa6WaJ5Uj+zRAoxBDSD0bHU+/FYd2dscGVxlht3EZA78jtn1Nb1xeRtFcT3UU0aSkxwKm0qfqDjH5U25GmrcWNla26GYANIJAG5+oJ/SkiJLW4+5hlWe2dTPvDqMGPjnpjHI/OtG+ku9M1i3uYIXTJCOHUp5me2OQR75qv5eo3989s0CJBDcR7CGOQfQAgE/iBW34zhaEqJ/McLgrg7VU+pY/yp9At1NGe2lnt5rlTGLwLkRuh2n1w27g/hS+EfEPjLTI3vNO1lxEr7fKnbeg9sGrsSvLp1vO6ZLJzIcEgeqhScH64Nc34Sm83W9QhE7tbsxwjxsNzfkRn0yaRo7No9y8EfFWDUJI7HxBDHY3THCSq4MUh9j2r0ZZ1kQOjhlPIIOQa+Q/EcLS2UpjildYWGyMjBU9zXRfCb4h6noGqQ6bqMsk+mT4ULIwLxH2OeRQmVezsfS7yHPFRmQ1HBPFcQJNEdyOMg0OcVdiwdvrUbOaGNRseKLAI8lRvJxSMfWo2IosIR3OeM1EWanMKYRilYBjE5NRsTT260winYDp1uMjrR5/0rKWb3p4mOOtBG5piel87PGazhKT3p/m0wsXxKfWnpJz1rOWWpFk5zTEascnvViOTFZCTY71YjnHrSsBrpJxmpkl96yVnweDUon9aloDV83jrT/N9KyVuPeni496LDuaXmH1o8zNZ32j3oE+T1p2EXy4qhqUPmLnrS+f70GTdwaum+WRnUXNE5e+sQ8hJFU10tCC205rprqIM/H40yNECkFefWtqkUzGnJpFPTrBYwjFcZrTe8jsQdzhAOQT0+lSReX2ONtcd4/1KIxiCOfZI4+UDBJIzxjv9BzWVkjS7kHi/xzH9hkgtpMSKSrRdS4rxTxNr2LlprhpoJTEW8uWVlJUjgDcApPtUeuaymmCRp5lkuAflAzhc9MA88HHHT6Vwlwr3Ug1jW5JB5oIhjycHPuOtYzqX0RvGFtSaK5vdRcXU9xFFAQWj+ZQZB6Hk4P8APtVi2ltJJWYD7VdIDtRlJBUdwSAPbvVcaMl9bpfPeSI6sCscacY9weB+FMmuIdNhvb8COGSZR5cirxkeowSOajcT0Kmr3EM16ZJo2i8mEhoymPLbPtkdOapaT9iv/EFrsZpYYI+ZPLJQH0wetaOjavbXGgSG7kR2ZneVQgAbHTp0zXN/aYtPg+1WZ2CZ2Hlk7XxnjHPIpvYlbnfpqNpDbK7BYY5JiqS5Uq/PcA8Y96rtd3d/cXNpJpzzKkgVXCAKEzwQc96i8D29vfaKY2t1kmkkJAyAN3UDGcGtOyDafqUjzLHbngsCduT6f/qqb9jS19Tf1aaCKyWJY3e4VFQR+WNw+qg8j86xfCggBu4DPbxyvJlVkj+4fZeD+OKz9T15n1lFCLJHOxQvGG6+wHOfpWn4f077JdXlzvjifBKrNKolx9OGAP0q73ZCY2+SK0QB3BWfKFpE8sB88EEjkex5rAt44ry2ksrpGE0EpIYZBUeoz0FTeIXhuPEtpHbbwsrAlX7Y9jjA/KtO5sQNYub93CKsIZXjkGCOmCKlrUcXc9K+CPjVZwfDOqTg3UQzbyNkGRffPevWJK+Rm1CVtajutNcpcQYkR0UBsjtjvmvpH4eeKIfEvh+K7Dr9oQbJ06FWHXIq4yuXF9Do2qN6V3wetQu/PFWMa/Sk7U1iTUbNigTY89KY1MMmO9RtL7igdxzcGmMwqKSaoWlHrQK6NLcacHNR5zSiglkwkNOEhzUIFOGaAuThz604SH1qFc96XJFCEWFlPrUqzEd6phj6Uu40wL4uCD1qRbg9yazDK1AlagDWFxx1qRJ/U1kiU09ZW6UrDsa6zZ705ZPesxJT71OkvHNMRfElP8w5qksnFL5h96BF+crsHPJqvJhBjPekZ90OV5btUZDlMsckV0vVXOOOkmhGuUjjyTgYya8f+KV1cXUzw2KRTLuOVI5OfQ9scH8BXqEzBSUPzLXhXxoiu1uGMcwgXef3ncdMYH1x+tY1XaJ0Ul7x59LLDb6hc3OpyRrNHnCZ5DD8+tRpG15cw3d4rLbAeYAEPOOwPH5VSeznubyGS58+aIjEksi7cgcgnIrK1/xNDJG9lawKIyNrFcgEA9Md64bo6kmzoNX1HUdckSPTY2FjGF3ySDap/oKyru3XWNUbTbWOO1h37pX2j73fn/69ZVlr7WX7i2RcsMBlyCM9hWu2qPpWkN5t0Rc3DblAY5J6Etg49sGtE7mbTTG39rdo9rpMFyDEq/IQeWHfBHr7VT8U+QtrBaReWMLwF9c8g9zz3rP09Y5ZJdQuJHARuSfm3E9uaoapKssjTgkKz/IhbO0d6G9BRV5HX+DriddJZmCmOKZcqVBAPuCMV29rJb3tveb2aKFj5Zk+4kbY74yMH3rzz4eMssF5A/zh8ZXzMEAc5Hv/AIV2iTizshPLIVwrRl5B83TI+Zv6VMGXJW0J9AtVuNeTDPOkAKo0mCgI9yAK6DXL63jt3Rzt2L9+OLzFyPXGSPqQBWF4ct/smmDVZ5U2yjqX2sM/oR7Gq/iK9KqlrLbRtNsHluqDPJ4IIXBHuOapNpClZ6E3hO3h1DVJ9WvJxK8H+rAO5SPYdB9KPFF1LNqDz7pUs9uTIq7ecdM4yfpWj4U09Y7F4ppGhuXBYqseB7E5HH4YrC8ZzxW+mtZxXfmLNIMEcZPcHsfxpomSSRS0nT5Ut7i7mmKtLGSEc4G3t17V0Hwk8QDRfFvlnMNnc4SRSejdjzWXrcEzaBBaHaY2iAJbGQR0I/8ArVgwWdnp8ZdrmZ5mUhDjOCO/vS2dwTsz69DKyhgcgjimSNgZFcN8HfEz6/4Th+0MDc248tyD94Do1dk7+tbLUbkDyc1DJJTZHqtI9OxNySSSoGm9aikkPrVWWUetOwrliSfmoHmJPWqrTVG0vvTURcyOuXpTgKYpqQEVBoOAp4XHNIpAp/WgaHAU4L7Ui8HNTLQGoxUFOMYqRRzUgQUCKpjoWLmrQjqRI8UBcrrCMdKlW371YVOamRBQDdyqsGKesVWwtBTFO4rEAjxSFcVOaY1AWI1JU1WufMDbwx2elWTTTzkHpWkJ20ZlOnfVGTNLncSdqgcfWuR8SabDqEUm8AED5X2gtn15rrdXtiimRAdvpWJIy/ebDe1VON1oRCVnqfPvjiy8R2NzJapbfaoCOGcA4H0964GHw1q+o3pRLQxRL97gfLxn+lfWXiGytruzDumcnJJFeb+JrjTNPd38xY5lUtwQM45rzqkJRlY7oSi43PNxo+laXA5W3V54h8xlThiOcDpz+NYdrAdd1SS8vU/do21FHAwOnFX/ABv4ii+0qkcAeQdd7H8Oc8jFc9beJ76CPbEsYPADbeR+WKXMloHLJ6o1LrRYJruTLeVHHjKJg/jXLX2xbgpGXZFPy7uuKnvbrUZZDeSO6M5yWT5efwqpNK0rh2OWHf1onNWsVTg07nY+FRtmjs1ijkjbEm4rkkEdPoPyzXYeJZtlpHbyLJGWdY1jGRGQOnT2Pf3rhdKjLOlzcxybfJHkyKNvzA/d9PzrpdLaC6uLddbaZnxkloWHHOOmAefbPvWi2MW7nd3lulvprGMxJF5AYiSTLqQMkYPbpXDeFrS51vWFvruSQwREqmUJA9AB0Irc8czwx6dbWsSlLi5xHA6SZwO4wc8dePer2mwwaLosUCXRAjwSDFmQv3UZyMYqiWtbsZ4y1X7JCIEEQRIwv+q4kx2BH3fwrmtC0aC40ufXtfuDKkQaSG2LYZz/ADxTb6e68Qa/5ETI6KcyFsgAe3OD+Vbmp2sGn/Z4WgCzkgIsbYib14HG78KLhy31MHVbxNT8MC/F0kY87yo4YxtZR/Mj8ah1kXFpb2unyFZEfBAHJBP8Q71unTLC1uv7Rv7dElx5pXGQ3bkHvWFf38F9qrSoDMtumcjgKM9APSle4pK3U2PAXiIeHPF1qBI6W8hEUgY4UqejYr6OWUSRCRcEMMg18s3V5Y6m0kiW7r5eNshXOMdBnNe+/DfXLbWfClrLCw3RL5bjOcEVpSfQmXdHRyN3qBzmnyycZzUDuD0NbWJuQXBIJAqnISfWrcrAnFQSDjijmsPluVSDnrUbZHFSsTUbZPGKfMCgdejCpVYVSSRT3qRZAO9Ryj5i4Gwc5qQOMVSEqnvUiSr0o5R8xbWXmpkkFUC6+vFPSQHvRYfOaSyCpVdfWs1XX1qeNge9FhcyL4YZ6ipEbPWqKuo4JqVZUB60WEpF5DzUy49aopMo/iFSLcLnrRysakXAcUFuKqNcr2NNFyCfvUcrBzRZY0xjg/WovPz/ABUx5V65p8rJ5yUmmFuarvOPWozcAd6OVhzFmVVkQo3IPWuP1qwuLKQyRsXiJzj0rphcg9DUd95VxavG5yCK0jdES1PPdZvpr3TLi2s5tkpU8jHFeH6t4G8Uahqc0l1efI7blAHQV2Pi/wAQr4a1ieJWOGkGcdhnpXQ+CPE9j4i02eZQoeFTwevpzXPVhzmlKfKzyO7+GVyJ4990QgGC7DI/Suf8SaDa6Q6siOQnDgt82fp6V614o8R2lhJIl/KIYjGdigZJbsK8T8Ra/catd+aV8vDE4VjyO1cllHc6neeiMyS5mfiQ5X3HOPSoXxnK9KnkuPNYeYg47Af480yRAULqoVScKO9ZvU0jp0sepeAFt73wwkIwt396MAY37Tg9eDU0Uct1rQvb5Wt4LWX5U7M20ZJ7fyrM0HSzFoFpHLPPDMmZlMfB2nkirrag1xbSRrIVhf8AcoOfnGOSe2f/AK1dPRI5brmbRFo7yeIPFkl/bwIYLX/VRrxxn379a67XtZtrK0fzVXzkGza7c7jj0HT0Nc94bubfQbMoqKgA3ear4Yc45yPpWbPrmiya79ueKfVbgsNwCbo0/D/Io23Hc6X4f6SjabJfSTzRTPulLjK7sHj04qO9vrRdYiuYtRuLgRA4TjCMeoPtVufUbjV9PWxt7S7s1kU/PJGNqjHUA8frWbp+iWGjL5d5fb52cmTawXgc8HJA+lVuJmXNI+u6+tuluDDC+95UViVA7dcEfhU9xp9nDBeATRl5Wy3y8gHt7Vf13WNO0iCGCwtd6sxICN972JHWuVuINf1i4Bis2tkI+fDEBvr60ncStfzEa4tLO2fTI5JGViTgdCa7v4C6ibTVbzTZC8Ym+dY2OR9RXFXcGnafc+fFEd4GM5yM/Q1N4ZvLiw1eLUi+1lkDbS3zYJ54+lOD5XczZ9KuykdapyvgnBqO2nW4to5lbKuoYU5k3dK7NyCAzkyAVKzZWomhIbOKfGrN2NSlqPmZGEY011PYc1ZKkCmqBu5oaRSdyZJZB1NTiRzwQaotJhsryPWrEUwYYNUjMn85gOlKLo9apS3G1iO1OjKum7imBdS6Yiporh84HWs2KUo2MZq4XXG7ODiiwrl5ZjjvmnfaXX2qhBcDdgEGpZSzjinYVyZr2QHqMVLFeyMeKyHLhiCKIpmRuTxRYLm4bmXFNW6mB5NUVutygZFPEu7tQFy293LjrSJdy9zVTfk4HWp4Iy44GaAuyx9tkHelF8WGM81VeJt2NtIbeTqMiiwJlprnuWppmLdCar+RI3Gakt7eQNgmiw+ZEil89TSu77TjNP8AKYN1qYqgT/GiwXR8z/HPRL+XxHvtkIhPzFm7msb4cy3ujamlrOmLc5dm7MT0Fe6/EPSLa4K3UgLMg4XPFcDd6JBqd3FYhWXLfeU4xXLU92ZtFc0GkeefEG6Gs6w0NtIiRZ3FnfGff8q5iCWzsL1oltmuU2j5gwJP07V0nxL8I3GkXb3LXC+UDsxg54rh1klhb9yWUdjjBNctR+8dFKLcdToUt7W8tknELRybiMBcJ+PGf1qWHToBe28iFPLA+bJzyPaufW8v3Ty97lM/dAwP0rS06OaOddkRiMgw5kbNKDu0TVjyo7Uu9xCLNZiCIlidl7KTkH+dVtQvJLdXt7cp5anCow2tIOOc+lSaaVPmt86WyqQB/wA9W+tN0u0jkvptT1DJ8hCViB2gL0yMjmtJSJhHQBodxfzJcalM6RsBtjj4VVHqT1q1MLDR40FvqcNuFPytFGA27t1B/Osi/wBe1HUyU0dMdtu3kr69e1OtfD9stwhvJAblwC0Yz1PTr1PXisr6mttCG51HxDfXIhj1CWW3DjEmQxx6EgD+VdJp2l6fb2Emqa276hKjqDG3zsR05ziub8U3MFiiJAkgkI2q8bbR9CP/AK1ZtpZ3tzBHfXt8RarIFLNKwAx2HvWkW0yJI9IbxLprQlrLTYVtgQsbmNdyn0yR/KsmbWNZmUmCxjidgTmSQH5fXisXSYZtan8pLiaKwjbPCEM/uSBWvrlzPpbrZWls2VU/ISGHPUlgAa0uZO66nM7rptRRr1vMEeWKhuPXrTNQu3muluAuztlDxjt+NRXEMjN5qk7j99HcHb6VXR44IBj5mLZbPQD0oM12Pob4T6mup+EoSNxaHKHd14rrd22uS+E2nx2fhaGeL7lwBJj0zXWv8o3NXTG/KN2vqPiKtycVJEIyT2qGIowzkVG8qo+FNNaMNy06IepFQSoo6GonuFIxnml8xfLy3Wm2haobBErgqMg/SporfYCdwOKzIrgyxeYjbJO4xT0uHt1MpYvn0NUiGXpHt8GN0wfWo2eGOMqD+OazptQa4H+rxnjnrUMjSRR5k5U9KTYI17eePPUGppQSA3Y+9c/anzpT5e4D34qb7RcoxUAsB+NFxm3ENxBQHIq0nmk7e1YdpqWPvRsD9K0re/iIJJcZqk9CWtSZ7YyMcSYNNhs2HDMTVc31uj43HJ71YttSt4s7z070CLgtCiAqCfwpskUqjIQ4pbXXLRjsyBmnHVYfmUc+2KqyFqOgeFF/eA5+nNW7SZVYleQaoLJDIC54+tVn1S3j/dRsN2aEOx0RIb5gBn0prOcYwM1iwXaswLz7D6VNPdRjkTEn2p3CzLF1O6L8o59qZFPMylycVUW78xsNke5FPklKrtVhg+lQx2LP2hxyWNNSSaV+GIFV2ZxgMeKab+0tAZJZQqjqSeBSG9Dlvinc6vbRRrYW4cbSXJPSvKPC3iSf/hLUiubnlcmVv4Vx1xXqXj67tfESR2GlarAs4O6ZQ2SU9PxrzzWYdP0a0kmazNwrHyz5Yy3vXPVvzI0hblepQ8TS3eoag7LeQvali0QfBLfT0/I1QW3iijCXKQlhnCgcL+n+FcHqzq18zaYt4ihvkVs5H5VJBouu3T7tkis/Uu+MiuKb1OyMdD0fSI7CdVjEVs4JOVBBwap3fhuS/wBVcRRrHCccqMYxTvg74ZubjVbt1hHlW6lfObne3ovoK7S8juNLn2zqq59BW1Km3HmMqsldIzlsFigNtaQg+WmACOCe+aytQ07e7fbwu6RR8q8ADsK7rTI4XSOaQqu8btvt71Zl02G/uT8iNxjJ6GlKnJsuMonnGm2MdpIzRQCEI2AQOvPNZV/q1pJqRR3n86PAUgDaOchgfXtj616Rq2hNLbrGylWJ2gr0+lcbe+H5LeZGmtzEiNl2U9RyayV0XNaXOO1TynkWb7TbzzZ34I7Y+YH39qsww6he6WBLDJBZxY3rIBjHYqOM+9JqjWcmowz26bpEGRFGp+bnrii/m128gKylre1lAypblcfyrZKxz3TJbQxNd+TBqKWFsq8jziDJRJqECvixsZ52H3pNxORWetnai7jOoTqq8kxwYL/iTx+tbt3rlrbxx2ehRGUqNvzx9c1RnoYF0bSSF5LcSrKxyVfHy/Q96z2hmSPLn5WHar14908h+1WwjkJwcACqoyJWSSUAEevShkp62PprwCir4T01ISdnkKcfhW5IJNuMbh61zPwpuJH8C6edm7EQG76V0ybmRt2QewrZN2NLIqSZUHaSKIimPmwTTJNykqy9e9MVdgLk9KaYDLnd525BgD3prGVl3fyqWGItmZ2+TtTGkHO08H9KEDIQqrAWchHz0zVq1NtMpiEZkYDPy1XkSJ1TDo2T2NSfugoa3by+zHPIrTnsZ8jYklrkbUjdFBzk9qkFm+3aykqe5oFwkSMC/mZOSw5FaVwPtlisi3KgAcAcVV1YzaadjCYyW0nlpFkk4qOWaeElSu2Q9M8itRLRFVpWYtkcfNUcbxySiNwVB6ErkGlcu3YzFW4lJdiue4pPtEwcRhGx61rXcA2h0ZDgfdAqtLJG6jYxTjuOv40xWIdskkRfIwp70xy7QsWcZHpVmO2uFhI+zyOOucZpJrd7lQkcZR0HpRYVyvbQMWRyyjHv1rQkWCNh/pAVj3PaqUCOcs6bSn51VvXknjYgGRM4JPOKYM1rpHULuuw6HoFNAtLYqroT5nUZrEg86IBUdivYdauTTXjIsYidfc0uZAk2a8tu2Uc7VYD1FTRTuw8kRoXP8Wa55Z5ceXIz7vapbUgFmeXywOhJ5p3QWa3NqYzRApLVVbmSNyUJI9DWZNdyNzHPI4HUmrC3kMsACptYcFz0NHzC5ej1A7HabOcZ4r53+KnjnUtX1iW0s55LezhYoAhIL+ua9o1d3uLG4tLdQsjxsoZuh4r5h1eOa01Ge3nUiVHIbPrWFd2jqb4dKUibQNWvdN1eK7t5XMn3Oucg8V6rHaQajpE1j9sk+0uRIC3Ow5zj2rxy3L/aEdAdwYEYFdzYX7yaXIZJ5IZi2RJjbzjpxXLSlujXERSaaLWoTX1okYa1gDRfK8hmUAn/AOvTLG/vZY8R2qiUjltx2DPqe/6/WqFpBHOfPuxdX8obnKMyj3Hatlv3CKywl494CHAIzn9KynuVT1NZ/FF/4S0W3e2gJkmcl8oefeoW+JUepx7dSt4lY9WU4I/CtHxjcHTtEtgqqwRQGZhk5NZfgrQG8YLNKpjht4mwz+WCWb2rphNxtFamFSHM272JoPEqMpEMvL/KvrXq/hQb9KjdzlsDn1rkbX4WWdswlMk8jD0GBXRW8dzpVn5EAZgo4Dda05ktWTCE9mdHNFCWAIAI5B964TxdeQwtcROjNhcnb27f41qf2pLJHmVijIQCD3rmvFFlcXsUtxYy+YzKVK9yKxnZ6o6E2keb69qEtjeqmmWylCuAVHzf5zWNNda9eOomafLZAOOcelUdTlvLK+aFnkjeNj8pyKnj1S+kKg3aRBcHk8etZxl0E00rlybRruIJNdy7S6jO6TGR2/8A1VLo+sWWnny/J3Z48wcY/Os+dry7aOWV5LkEn5UH3TT0u7GCIGSwcyA4cM3B/rVNohJs1L8rMv2m0maWE4ZlL7sf4Vkrtl1LHlZDNhR7+ldFaW8T2g1DTYXjWRMOnUZ6itDw/oUd94mhEa+Wi7ZX9AT1FF7qwlG0rnrfw9M1h4YsrfG0BfuntXTi85cyBQOi4NZkBhtLQQo+D2yKrKx+052Mcnp2rojKysNwTN6HbLFvXDMKjZ9+VZVBPYCs9Z2idjHCQDwcGrVtdRuAY02KeDk80+ZMXK0N8mVjwjGMcECkcxq3l7GQds1ZguElk2AyIc46dabO9oEZp2UY9TVoh66GetvC0Q/eoX7befzqV7Jjgq6BmwdqmqsVvPHOTNHaNGoOGCFSBT45fMEnmIYz/CY2Iz9BUlblxZIlcBoJIpBwHONpqQySSsUjKgrwpC8Gqb2xKhwxlEgygkGGyPQ8VNarJGihJHT++GfOD7UJsTRpm2Z4VLDDHnA71Xc7AI5RFtHTPUUx3hQJILneGHz7cjDf1oVxMdoCgkkcuMY9eelXzIjlYgktkfd5XmofvAdRUUl4gfyYodqbvlOORUgkZd0Mc48w9drg8elQG2niKg+ZFu/jOOf8KnmLUSR76Y/KEk29OD1pGup1bItDsPAIPNNZJkGIp9/cEk/jUsHmNKiyEIx6sSefwo5g5ShP543RSQui5yc/41LFYW3lkqgDHqc8GtOVW8jAle4DA/I3QVVkgeBVcttCjow4Ht701NITptlCazaEYKKB2Jaq0rTwblLgL6qT+VbjxtMgdHiHGSMiiM2zDyprZVcdNpB3VSkmTyNGD9tmAXMYwRktinO6SrmQRMD03cVtS2McvmP5L7EOFYoMD6mq1zY2yIhOcEZzyc/TFHNbcOVszY5JYshAqqPypYZllRleQeoCirNzbOiEKxRD6/NVCSI+UdwwB329T7Yp86QuRsrPcwyysjltynAzgVW8TfDfQfECQ3EsLJduoLSxPgnPT61JcW8kq4aAkdQTk5NaOk+KYbSe2SaCTEZCM6qcD0NDanGwleErnW/Dn4M6BYWsMl5p0E20fKsi7tp9Se5qb4gfAXwx4hUT6K0Wl3gOG/d74mH+72P0rtPDXiOyu9NYW95Cz+WSvzDrirnhPX9OmtRaTXUX2qI7ZQWGd3riuacbOxvF82p8zeJvhFqPgt45bu2trm3OAlxbKUIPuM9a5q33SeJbXT13Mv32ZR2HY4r688d6voY0V4NTWGeN2CBN3U568c9M186+JtE0+HWJtT8D2+5nX96ly+AB6J61zONnua+0W3UzfFkFtdaY9tI2DINo9jXdfCPwxFpGgW1iAJScySOO7HmvHvFWieKtTcP5kUAhcMyK+cnr2r1v4W+IYrfQ0sb0SwXETHJkQgMD0IPetKc9xyjqejS25a6W1hiAVUy74/Sq974bikTfySfSq2meM9JfVpbS5LRfug0cjIQrevOMVjeMPHl3DdC38OaW2pMV/wBaX2pn+tDatdlJvoVNf8LqgZguCBXH3emzWrllJHtW1c+IPG86jztPscEcqJDkVk3Y8Q3wJaOKLjptLYrO66Bqcb4n0Gx1Yk3cJSQfdkUYIrz/AFTwhLCzG3u43A7OMV60+j66/DzWmWPGQVqndeDNauQSJ41OD9xc0mrhdo8ZZdS0ptu4x7WyCDkZ9abJdxTys853Mec7R1/wr1Gb4XNcKrXU98sjSAGUpiMqfwrf074S+GYSHuTPKoGG8wkDPqKFCT2JbXXc800XW4INJNkpyer7Bw/YZHrXp3gq2YWZu/s6h5Qu1fwrZsPCmj6MmyxsUYr3ZCCR61sxWqrANsUKP/eX5hj1+taKLW4lYit2DYM428ZC1NtQSeZCkjk8Fc8Gp7aynjl3ySI4YYxgL+IpNR+12lltjgUkH7wXLD8+taXaJaTGOJ/OLGEJkYAxjFLFaZBzIwJ+Yhegrn7vV9QiTy5VYtuHlENtVvqa09O8SQzvJbXsc9sq43Ov+rz7+v1rOOJhzcstPUh3W5sLbi2UF7hjuGcb88VWcwSylgGkToV3Zx781Vu9UsXRiLtZYwMrtDdO/TiqeuailtpqS2V1BFICAVCgu2e+PQ1pKslG6JvHdanRzJNPBIHVSD32hufpTjbK0RWS2iEw4A+zoo/IAH8TU0cbRpukRY969z978+c/jSW1zbxXQj8wK8g4UJjIHqf8au3UvTYiW1MTFRHGvXPyn/I/CnuDNHIibFk4DrH8rH/Gr80gK/u1Qnu2c5GPaqjf6MizXM0UYbO0jg9T0xT0ZQyC3WKLC2SoRxvCkfnjr+tPtrJZnZmCqndiQD+HGP0pi3sdtOhaORw7YAABUe546VpSTiVCoCAkY3AEEDqR/nmi6RNuYjt9ODOY4FjmRck4B+X3yMZo/srUxulcRPDs+VTGD+Rp8ltK8eY7hwOMEs3yj2GcD3qwLy4jlMkdxJhUwxwW9PU0r+Q3F23Mr7NPHDvIjG45PyD5R3p13cQ20cbiaeXOP9UpGP1q2bmebMqyyOgbhUwhP1PPvVuxvklimYWGSuFVc9f9ocZzRdMfK7bGXLb7/Llt53gKsC21QCR6HcCKcun3Ulw9wskyyplVUjgcemMGrt+JbqSJ7S2kiLH98GwAy4/SogLiYBHa5YouCsjjEh9yMZ7U+ZC5WyncQKlu0ixXc1yh/iAHP1AzioH8w26+dBJEZPmaNiSrH9K27C6vY7lYTbQCONflIjIAb/vrkfWr014fseLiyh8zJAY8jn0AoTW4OLObfSDOi4hEbcERAArj8cmrcelXAtA1rbmMgkTFAF3fpjinzC5aZTauYY1X7u0Nn8cZqUx3Zs/9dKhfhgrkY9//AKwFO6fQm0l1KUmg3bQgmTYTgLu2j8cCpV8M3wiUTkZJ+UrtAPv6/rV/TbSS3kYRxMu5eXLklvrnmotSg1GOJls7jYHOcv8Ay4/pS1fQdkupWi8PS2k0ZmMMnO4RsW5HrnOcfjV8aQse8GCwt7ckgpHAJN+eQNzZYfnXOw2/iNNRLTzQyQHI5lIPTsMVpG1mit9sc0jSlMZ8wjb+v9Kb5eglzdSV9NsYGaCOO1tWcZCgkMT68f1rlr600zSd135UTz3L7SsUewu3bJ7j61sR6Uvm/aFaWNmTa8gkJY9j1yD+lUF8OMY2+yXYZTkgyk/e9eKzkotaLU0jzLS5RuoLXUlafUNTeBoRtVBGqsTjt/8AXrlYrq6a7lhtJpUhUgK8hI47khTzn1rqNa8Gahfqs9zexSyBeAflHHT/ADioNO0jxHp1/mG1tbq1cbCpblcfxDjrXNUg+xLptvQo3evvpeoww3htnhlUtDNbhWVmHqQMgj0rqNISzv8ATkubuxkRiMsSNqn0YMCCa5fxB4K1G4ma+tkliupW3sgHT1OBwfxFdJ4c07xFpoVZEhuYmHzfKDyOhx36dKI86lfoVa+mxoNpcFxFHbG2iiAyyuyAtg9gxGcVMvh9xGqLdCOJchE8zYv1PGCaXUU1i+H762IjRcoFyoz6Y6Y+tUW0/WSMWzRx5XlXAb88ggfhXQn5DcbLcwmtdPS+ubWO4lluEkDblYsgPORzxj8K03u7eJRCix3EuADsk2qpxz92uS17wx4mvgsIgMVurN5zW1xjeD3JH8veiw8Oa3azvC1uj2giKR7X6cdK5JupBNxWpjabi2dzp72roW1W3a23D5GG0h/TB5A/St6307TJkhWCQhj/ABbRz9TXF+F7DXdPfZcXhmtJYyrq2WaP0IBG010NtBJZQxQwX8zxKfmMnUD2GMVrSnVsuZGsaatqzX1KztYrceZNczhFGRgMMd8joaZbxaCLNjKjRPxhkG0N/QVVLeRb/JfTvG2c7lXP4HbVW8tLW5CGa4eRsDKSkuj47YBGK3cpDUYbEFw+mCcizkjjVVI+dCWPuKfZNay3CmSKORVADSOgBIx+FF7YxtbRiJYYWThCqj5fzyc/Si0tYBgtPI0innHI/wAfzqfeKtE1biSzktC1olsQoAyzdfbg8VUutYggt2tpLeO5bgCNAWI/DoakklsEiBARXBxwME+3vVOeA3SySbFdVOVxgFPoRg0PmElHscj4zkTZ5psDDKVOGUkAL7jp0rzu/wBQvYLiKaBmktGbarH5TJwOg717dNpNtcwH7TEsi9djHPP+Nc5eeEtInuQ0WnNA68pJuICn1xmuWth3N3JqU41NDgLtmWf7TeyTQW8Ee47JghLdgRirltqf9saWstvbeWkb5dmPmlQB2Ddia6PUPAFhfzCdpJTP6luMjvnvVvTvAdraW3kgERv/AKyNSVDt65zn8BgU/Yv7KJdNJq2y6Gz4i/5DVh/uL/6DUo/4+4/qP5UUV2dSuhpRf6z8alvPuQf71FFLoC3Rlar/AMfMf++f6Vei/wCPY/Wiin9kn7ZeX7qf7gpp+41FFNlQ2LNp/qv+A0+L76/7pooqexfQrx/cf8KST/j0i/32ooq2ZRLK/wCpj+q1Zn/49ZPrRRREVXZFSD/j9H0NSDr/AMCNFFUShV/4+fwol++foaKK0exmiOb/AF4/Cq9z/rvx/pRRWPU36EV1/wAeq/U03S/+PuL/AHTRRREpjrr/AFw/GrFr/wAhBf8AeFFFJjRsXn3k/wB0fzqO0/5CcX40UUPcgkvf+PX8WqhYf8eR/wA96KKT3LWxQm/1cn1P/oNGm/cH40UUoiQP1k+oqDWf9R+IoopiGJ91voKhH3n+lFFBS3JD3+n9Krfwr/v0UVI2En3V/wB4VLD/AMe7f9daKKaBF6z/AOQhJ9BUN9/x/v8A7hoopiluOi/49l+lK3+oX6Giik9hx3P/2Q==" alt="cat.jpg" style="width:240px;border-radius:8px;border:1px solid #e5e7eb"><div style="font-size:.85em;color:#6b7280;margin-top:4px">준비 파일 <code>cat.jpg</code> (같은 폴더에 저장)</div></div>
+      <div class="result" style="flex:1;min-width:260px;margin:0"><b>실행 결과</b>
+복사 완료, 크기: 15619 바이트</div>
+    </div>
+    <div class="note"><b>확인</b> 실행 후 폴더에 <code>cat_copy.jpg</code>가 생기고, 열어 보면 원본과 똑같은 고양이 사진입니다. 크기(바이트 수)는 사용한 이미지 파일마다 다릅니다.</div>
   </div>
 
   <div class="block">
