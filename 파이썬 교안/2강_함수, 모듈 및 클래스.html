@@ -2033,8 +2033,8 @@ remote.<span class="fn">press_power</span>(fan)</code></pre>
     try{localStorage.setItem(KEY,n)}catch(e){}
     if(top){window.scrollTo({top:0,behavior:'smooth'})}
   }
-  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.ch,true);history.replaceState(null,'','#c'+t.dataset.ch)})});
-  document.querySelectorAll('.pn').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go,true);history.replaceState(null,'','#c'+b.dataset.go)})});
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.ch,true);try{history.replaceState(null,'','#c'+t.dataset.ch)}catch(e){}})});
+  document.querySelectorAll('.pn').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go,true);try{history.replaceState(null,'','#c'+b.dataset.go)}catch(e){}})});
   function fromHash(){
     var id=decodeURIComponent(location.hash.slice(1)); if(!id) return false;
     var el=document.getElementById(id); if(!el) return false;

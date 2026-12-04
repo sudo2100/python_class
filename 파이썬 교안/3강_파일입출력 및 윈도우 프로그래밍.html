@@ -169,7 +169,7 @@
       <span>🐍 Python 3.x</span>
       <span>🛡️ 예외 처리 · 🗂️ 파일</span>
       <span>🖥️ tkinter GUI</span>
-      <span>🧩 10개 모듈</span>
+      <span>🧩 9개 모듈</span>
       <span>✍️ 예제 · 실습(정답 포함)</span>
     </div>
   </div>
@@ -907,7 +907,6 @@ root.<span class="fn">mainloop</span>()</code></pre>
     <ol>
       <li value="8"><a href="#w-m4">미니 프로젝트: 컴퓨터 용어 사전</a></li>
       <li value="9"><a href="#w-m6">실행 파일(.exe) 배포 — pyinstaller</a></li>
-      <li value="10"><a href="#w-m8">미니 프로젝트: QR 코드 생성기</a></li>
     </ol>
   </nav>
 
@@ -1035,61 +1034,6 @@ pyinstaller --onefile --windowed 컴퓨터용어사전.py</code></pre>
   </div>
 </section>
 
-<section class="module" id="w-m8">
-  <div class="mod-head"><div class="mod-num">10</div><h2>미니 프로젝트: QR 코드 생성기</h2></div>
-
-  <div class="block">
-    <span class="tag goal">🎯 학습목표</span>
-    <div class="goal-box">
-      <ul>
-        <li>외부 라이브러리(<code>qrcode</code>)를 설치해 사용할 수 있다.</li>
-        <li>텍스트·링크를 QR 코드 이미지로 저장한다.</li>
-        <li>스마트폰으로 스캔해 결과를 검증한다.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="block">
-    <span class="tag concept">📖 개념 및 설명</span>
-    <p><b class="hl">QR 코드</b>는 링크나 글자를 담은 사각형 무늬입니다. 파이썬 <b class="hl">qrcode</b> 라이브러리를 쓰면 몇 줄로 QR 이미지를 만들 수 있어요. 표준 라이브러리가 아니라 <code>pip</code>로 <b>설치</b>가 필요합니다.</p>
-<pre><code><span class="cm"># qrcode 라이브러리 설치 (최초 한 번) — 이미지 저장용 pillow도 함께</span>
-pip install qrcode pillow</code></pre>
-    <div class="warn"><b>⚠️ ModuleNotFoundError: No module named 'PIL'</b>
-      <code>pip install qrcode</code>만 설치하면 실행할 때 이 오류가 납니다. <strong>PIL</strong>은 이미지 라이브러리 <strong>Pillow</strong>의 이름입니다. <strong>pip install pillow</strong>를 실행한 뒤 다시 실행하세요. (<code>pip install "qrcode[pil]"</code>로 한 번에 설치해도 됩니다.)</div>
-  </div>
-
-  <div class="block">
-    <span class="tag ex">💡 예제 — qr.py</span>
-<pre><code><span class="kw">import</span> qrcode
-
-data = <span class="st">"https://www.python.org"</span>   <span class="cm"># QR에 담을 링크/텍스트</span>
-
-img = qrcode.<span class="fn">make</span>(data)            <span class="cm"># QR 이미지 생성</span>
-img.<span class="fn">save</span>(<span class="st">"my_qr.png"</span>)              <span class="cm"># 파일로 저장</span>
-<span class="fn">print</span>(<span class="st">"my_qr.png 저장 완료!"</span>)</code></pre>
-    <p style="text-align:center;margin:12px 0"><img src="data:image/png;base64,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" alt="생성된 QR 코드 — python.org로 이동" style="max-width:200px;width:100%;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 4px rgba(20,40,80,.12)"></p>
-    <div class="result"><b>실행 결과</b>
-같은 폴더에 my_qr.png QR 이미지가 생성됩니다.
-스마트폰 카메라로 스캔하면 python.org로 이동합니다.</div>
-    <div class="note"><b>스캔 방법</b> 스마트폰 카메라(또는 QR 스캔 아이콘)로 코드를 비추면 링크 알림이 뜨고, 눌러서 해당 홈페이지로 이동합니다.</div>
-  </div>
-
-  
-
-  <div class="block">
-    <span class="tag lab">✏️ 실습문제</span>
-    <div class="lab-box">
-      <h4>실습 10-1. 내 QR 만들기</h4>
-      <div class="req">자신의 블로그·SNS 주소나 좋아하는 사이트 링크로 QR 코드를 만들어 저장하고, <b>스마트폰으로 스캔</b>해 실제로 그 사이트로 이동하는지 검증하세요.</div>
-      <details class="answer"><summary>핵심 보기</summary><div class="body">
-<pre><code><span class="kw">import</span> qrcode
-qrcode.<span class="fn">make</span>(<span class="st">"https://내주소.com"</span>).<span class="fn">save</span>(<span class="st">"me.png"</span>)</code></pre>
-        <p style="margin:6px 0 0;font-size:.9rem;color:var(--sub)">한 줄로도 만들 수 있습니다. 스캔 결과가 링크와 일치하는지 꼭 확인하세요.</p>
-      </div></details>
-    </div>
-  </div>
-</section>
-
   <div class="pnav"><button class="pn prev" data-go="2">← PART 2 윈도우(GUI) 프로그래밍</button></div>
 </div>
 
@@ -1110,8 +1054,8 @@ qrcode.<span class="fn">make</span>(<span class="st">"https://내주소.com"</sp
     try{localStorage.setItem(KEY,n)}catch(e){}
     if(top){window.scrollTo({top:0,behavior:'smooth'})}
   }
-  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.ch,true);history.replaceState(null,'','#c'+t.dataset.ch)})});
-  document.querySelectorAll('.pn').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go,true);history.replaceState(null,'','#c'+b.dataset.go)})});
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.ch,true);try{history.replaceState(null,'','#c'+t.dataset.ch)}catch(e){}})});
+  document.querySelectorAll('.pn').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go,true);try{history.replaceState(null,'','#c'+b.dataset.go)}catch(e){}})});
   function fromHash(){
     var id=decodeURIComponent(location.hash.slice(1)); if(!id) return false;
     var el=document.getElementById(id); if(!el) return false;
