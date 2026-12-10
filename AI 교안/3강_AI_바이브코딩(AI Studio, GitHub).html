@@ -901,6 +901,120 @@ mysite.png 파일로 저장했습니다!</div>
       파일 이름이 <code>profile.html</code>처럼 다르면 주소 뒤에 <code>/profile.html</code>을 붙여야 열립니다. 첫 화면으로 쓸 파일은 <strong>index.html</strong>로 이름을 바꿔 올리세요.</div>
   </div>
   <div class="block">
+    <span class="tag ex">💡 예제 — index.html에 오늘의 날씨 넣기 (Codex + 기상청 API)</span>
+    <p>파이썬 4강에서 다룬 <b>기상청 단기예보 API</b>의 JSON 응답을 이번에는 <b>웹페이지</b>에 붙입니다. GitHub Pages로 공개한 <code>index.html</code> <b>상단 메뉴에 한 줄짜리 날씨</b>를 넣고, 페이지를 열 때마다 브라우저가 API에서 최신 예보를 가져와 보여 주게 합니다. 코드는 <b>Codex</b>에게 맡깁니다.</p>
+    <table>
+      <tr><th style="width:22%">준비물</th><th>내용</th></tr>
+      <tr><td><b>인증키</b></td><td>공공데이터포털 <b>기상청_단기예보 조회서비스</b> 활용신청 → 마이페이지의 <b>일반 인증키</b> (파이썬 4강 참고)</td></tr>
+      <tr><td><b>작업 폴더</b></td><td>GitHub Desktop으로 Clone한 저장소 폴더(<code>index.html</code>이 있는 곳)를 Codex에서 열기</td></tr>
+    </table>
+    <p style="margin:14px 0 6px"><b>① Codex에게 요청하기</b></p>
+    <div class="prompt"><code>index.html에 오늘의 날씨 정보를 추가해 줘.
+날씨 정보는 작게 축소해서 상단 메뉴의 "제품 소개" 왼쪽에 넣어 줘.
+메뉴 글자 크기와 높이에 비율을 맞춰 한 줄로 보여 주고, 오늘 날짜(예: 12월 7일 (월))도 함께 표시해 줘.
+공공데이터포털 기상청 단기예보 API(getVilageFcst)를 fetch로 불러오고 dataType은 JSON으로 해 줘.
+base_date는 오늘 날짜, base_time은 가장 최근 발표 시각으로 해 줘.</code></div>
+    <details class="answer"><summary>② 만들어진 코드 살펴보기 — Codex가 만든 코드는 매번 조금씩 다릅니다. 이 요청으로 <b>Codex가 실제로 만든 코드</b> 보기</summary><div class="body">
+<p style="margin:0 0 8px">아래는 이 요청으로 <b>Codex가 실제로 만든 코드</b>입니다. (인증키는 가렸습니다)</p>
+<pre><code>&lt;script&gt;
+(() =&gt; {
+  <span class="kw">const</span> endpoint = <span class="st">'https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst'</span>;
+  <span class="kw">const</span> serviceKey = decodeURIComponent(<span class="st">'복사한 일반 인증키'</span>);
+  <span class="kw">const</span> weatherLine = document.getElementById(<span class="st">'weather-oneline'</span>);
+  <span class="kw">const</span> pad = value =&gt; String(value).padStart(2, <span class="st">'0'</span>);
+  <span class="kw">const</span> dateString = date =&gt; `${date.getFullYear()}${pad(date.getMonth()+1)}${pad(date.getDate())}`;
+
+  <span class="kw">function</span> latestBase(date) {
+    <span class="kw">const</span> available = <span class="kw">new</span> Date(date);
+    available.setMinutes(available.getMinutes() - 10);
+    <span class="kw">const</span> hour = [23,20,17,14,11,8,5,2].find(value =&gt; value &lt;= available.getHours());
+    <span class="kw">if</span> (hour !== undefined) <span class="kw">return</span> { date: dateString(available), time: `${pad(hour)}00` };
+    available.setDate(available.getDate() - 1);
+    <span class="kw">return</span> { date: dateString(available), time: <span class="st">'2300'</span> };
+  }
+
+  <span class="kw">function</span> weatherDescription(pty, sky) {
+    <span class="kw">if</span> ([<span class="st">'1'</span>,<span class="st">'2'</span>,<span class="st">'5'</span>,<span class="st">'6'</span>].includes(pty)) <span class="kw">return</span> [<span class="st">'🌧'</span>, <span class="st">'비'</span>];
+    <span class="kw">if</span> ([<span class="st">'3'</span>,<span class="st">'7'</span>].includes(pty)) <span class="kw">return</span> [<span class="st">'🌨'</span>, <span class="st">'눈'</span>];
+    <span class="kw">if</span> (pty === <span class="st">'4'</span>) <span class="kw">return</span> [<span class="st">'🌦'</span>, <span class="st">'소나기'</span>];
+    <span class="kw">if</span> (sky === <span class="st">'1'</span>) <span class="kw">return</span> [<span class="st">'☀'</span>, <span class="st">'맑음'</span>];
+    <span class="kw">if</span> (sky === <span class="st">'3'</span>) <span class="kw">return</span> [<span class="st">'🌤'</span>, <span class="st">'구름 많음'</span>];
+    <span class="kw">if</span> (sky === <span class="st">'4'</span>) <span class="kw">return</span> [<span class="st">'☁'</span>, <span class="st">'흐림'</span>];
+    <span class="kw">return</span> [<span class="st">'☁'</span>, <span class="st">'날씨 정보'</span>];
+  }
+
+  <span class="kw">function</span> rainForecast(items, currentTime) {
+    <span class="kw">const</span> precipCodes = <span class="kw">new</span> Set([<span class="st">'1'</span>,<span class="st">'2'</span>,<span class="st">'3'</span>,<span class="st">'4'</span>,<span class="st">'5'</span>,<span class="st">'6'</span>,<span class="st">'7'</span>]);
+    <span class="kw">const</span> hours = [...<span class="kw">new</span> Set(items.map(item =&gt; item.fcstTime))].sort();
+    <span class="kw">const</span> current = hours.find(time =&gt; time &gt;= currentTime) || hours[hours.length - 1];
+    <span class="kw">const</span> precipitationAt = time =&gt; items.find(item =&gt; item.fcstTime === time &amp;&amp; item.category === <span class="st">'PTY'</span>)?.fcstValue || <span class="st">'0'</span>;
+    <span class="kw">if</span> (!precipCodes.has(precipitationAt(current))) {
+      <span class="kw">const</span> rainTime = hours.find(time =&gt; time &gt;= current &amp;&amp; precipCodes.has(precipitationAt(time)));
+      <span class="kw">if</span> (!rainTime) <span class="kw">return</span> <span class="st">'오늘은 비 소식이 없습니다.'</span>;
+      <span class="kw">const</span> hour = Number(rainTime.slice(0,2));
+      <span class="kw">return</span> `${hour &lt; 12 ? <span class="st">'오전'</span> : <span class="st">'오후'</span>} ${hour % 12 || 12}시경 비가 예상됩니다.`;
+    }
+    <span class="kw">const</span> endTime = hours.find(time =&gt; time &gt; current &amp;&amp; !precipCodes.has(precipitationAt(time)));
+    <span class="kw">if</span> (!endTime) <span class="kw">return</span> <span class="st">'오늘은 강수가 이어질 수 있습니다.'</span>;
+    <span class="kw">const</span> hour = Number(endTime.slice(0,2));
+    <span class="kw">const</span> period = hour &lt; 12 ? <span class="st">'오전'</span> : <span class="st">'오후'</span>;
+    <span class="kw">const</span> hour12 = hour % 12 || 12;
+    <span class="kw">return</span> `비는 ${period} ${hour12}시경 그치겠습니다.`;
+  }
+
+  <span class="kw">async</span> <span class="kw">function</span> loadWeather() {
+    <span class="kw">try</span> {
+      <span class="kw">const</span> base = latestBase(<span class="kw">new</span> Date());
+      <span class="kw">const</span> params = <span class="kw">new</span> URLSearchParams({
+        serviceKey, pageNo: <span class="st">'1'</span>, numOfRows: <span class="st">'1000'</span>, dataType: <span class="st">'JSON'</span>,
+        base_date: base.date, base_time: base.time, nx: <span class="st">'59'</span>, ny: <span class="st">'127'</span>
+      });
+      <span class="kw">const</span> response = <span class="kw">await</span> fetch(`${endpoint}?${params.toString()}`);
+      <span class="kw">if</span> (!response.ok) <span class="kw">throw</span> <span class="kw">new</span> Error(`요청 실패 (HTTP ${response.status})`);
+      <span class="kw">const</span> data = <span class="kw">await</span> response.json();
+      <span class="kw">const</span> header = data?.response?.header;
+      <span class="kw">if</span> (header &amp;&amp; header.resultCode !== <span class="st">'00'</span>) <span class="kw">throw</span> <span class="kw">new</span> Error(header.resultMsg || <span class="st">'기상청 API 응답 오류'</span>);
+      <span class="kw">const</span> items = data?.response?.body?.items?.item;
+      <span class="kw">if</span> (!Array.isArray(items) || items.length === 0) <span class="kw">throw</span> <span class="kw">new</span> Error(<span class="st">'예보 자료가 없습니다.'</span>);
+      <span class="kw">const</span> today = dateString(<span class="kw">new</span> Date());
+      <span class="kw">const</span> todayItems = items.filter(item =&gt; item.fcstDate === today);
+      <span class="kw">if</span> (!todayItems.length) <span class="kw">throw</span> <span class="kw">new</span> Error(<span class="st">'오늘 날짜의 예보가 없습니다.'</span>);
+      <span class="kw">const</span> now = <span class="kw">new</span> Date();
+      <span class="kw">const</span> currentTime = `${pad(now.getHours())}${pad(now.getMinutes())}`;
+      <span class="kw">const</span> validTimes = [...<span class="kw">new</span> Set(todayItems.map(item =&gt; item.fcstTime))].sort();
+      <span class="kw">const</span> targetTime = validTimes.find(time =&gt; time &gt;= currentTime) || validTimes[validTimes.length - 1];
+      <span class="kw">const</span> values = Object.fromEntries(todayItems.filter(item =&gt; item.fcstTime === targetTime).map(item =&gt; [item.category, item.fcstValue]));
+      <span class="kw">const</span> [symbol, condition] = weatherDescription(values.PTY, values.SKY);
+      <span class="kw">const</span> todayDate = <span class="kw">new</span> Date();
+      <span class="kw">const</span> dateLabel = `${todayDate.getMonth()+1}월 ${todayDate.getDate()}일 (${<span class="kw">new</span> Intl.DateTimeFormat(<span class="st">'ko-KR'</span>,{weekday:<span class="st">'short'</span>}).format(todayDate)})`;
+      weatherLine.textContent = `${symbol} ${condition} ${values.TMP || <span class="st">'--'</span>}° · ${dateLabel}`;
+    } <span class="kw">catch</span> (error) {
+      weatherLine.textContent = <span class="st">'날씨 정보를 불러오지 못했습니다'</span>;
+    }
+  }
+  loadWeather();
+})();
+&lt;/script&gt;</code></pre>
+      <table>
+        <tr><th style="width:34%">코드</th><th>하는 일</th></tr>
+        <tr><td><code>decodeURIComponent(키)</code> + <code>URLSearchParams</code></td><td>인코딩된 키를 한 번 풀고, 주소를 만들 때 다시 한 번만 인코딩 — 키가 두 번 인코딩되지 않게</td></tr>
+        <tr><td><code>latestBase()</code></td><td>지금보다 10분 전 기준으로 가장 최근 발표 시각 계산 (새벽 2시 전이면 어제 23시)</td></tr>
+        <tr><td><code>header.resultCode !== '00'</code></td><td>정상 응답(<code>00</code>)이 아니면 오류로 처리</td></tr>
+        <tr><td><code>fcstDate === today</code> · <code>targetTime</code></td><td>오늘 예보 중 지금 시각 이후 가장 가까운 시각의 값만 골라내기</td></tr>
+        <tr><td><code>weatherDescription()</code></td><td>강수형태(PTY)가 있으면 비 · 눈 · 소나기, 없으면 하늘상태(SKY)로 아이콘과 글자 정하기</td></tr>
+        <tr><td><code>Intl.DateTimeFormat(… weekday:'short')</code></td><td>오늘 요일을 <code>(화)</code>처럼 한국어로 표시 — 지역 이름 없이 <code>☁ 흐림 9° · 12월 8일 (화)</code></td></tr>
+        <tr><td><code>rainForecast()</code></td><td>“오늘은 비 소식이 없습니다” 문장을 만드는 함수 — <b>정의만 되어 있고 실제로는 쓰이지 않음</b> (AI가 만든 코드에도 이런 군더더기가 생길 수 있음)</td></tr>
+      </table>
+    </div></details>
+    <figure style="margin:10px 0;text-align:center">
+      <img src="data:image/png;base64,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" alt="참고 코드 미리보기 — 메뉴 왼쪽에 흐림 9도 · 12월 7일 (월) 한 줄 날씨" style="width:600px;max-width:100%;border-radius:8px;border:1px solid var(--line)">
+      <figcaption style="font-size:.85rem;color:var(--sub);margin-top:6px">▲ 완성 모양 — Codex 코드로 그린 <b>미리보기</b> (날씨 아이콘 · 기온 · 오늘 날짜, 지역 이름 없음)</figcaption>
+    </figure>
+    <p style="margin:14px 0 6px"><b>③ 올리고 확인하기</b> — GitHub Desktop에서 <code>index.html</code>을 <b>Commit → Push origin</b> 하고, 1~2분 뒤 내 Pages 주소(<code>https://아이디.github.io/저장소이름/</code>)를 새로고침합니다.</p>
+    <div class="note"><b>안 나오면 F12</b> 메뉴의 날씨 자리에 “날씨 정보를 불러오지 못했습니다”가 보이면 <b>F12 → Console</b>을 엽니다. 빨간 메시지를 그대로 복사해 Codex에게 “이 오류 고쳐 줘”라고 붙여 넣으세요. 인증키 관련 오류면 키를 다시 복사하고, <b>CORS policy</b> 오류면 브라우저가 다른 사이트(apis.data.go.kr) 응답을 막은 것입니다 — 이때는 Codex에게 “파이썬으로 weather.json을 만들어 저장하고 index.html은 그 파일을 읽게 바꿔 줘”처럼 방법을 바꿔 달라고 하세요.</div>
+    <div class="warn"><b>⚠️ 공개 페이지에 넣은 키는 모두가 볼 수 있어요</b> GitHub Pages는 누구나 볼 수 있어서, <code>index.html</code>에 넣은 인증키도 그대로 공개됩니다. 연습용 키로만 쓰고, 수업이 끝나면 저장소에서 키를 지우거나 포털에서 <b>재발급</b>하세요.</div>
+  </div>
+  <div class="block">
     <span class="tag lab">✏️ 실습문제</span>
     <div class="lab-box">
       <h4>실습 8-1. 내 랜딩페이지 배포하고 QR로 공유하기</h4>
@@ -912,14 +1026,6 @@ mysite.png 파일로 저장했습니다!</div>
           <li>Settings → Pages에 <b>“Your site is live at …”</b>이 보이는가?</li>
           <li>휴대폰에서 QR을 스캔하면 <b>내 페이지</b>가 열리는가?</li>
         </ul>
-      </div></details>
-    </div>
-    <div class="lab-box ai-lab">
-      <h4>🤖 AI 실습 8-2. 배포가 안 될 때 AI에게 묻기</h4>
-      <div class="req">배포 주소에 들어갔는데 <b>404</b>가 뜨거나 화면이 깨져 보인다면, 상황을 설명하고 화면을 캡처해 ChatGPT나 Gemini에게 원인을 물어보세요.</div>
-      <details class="answer"><summary>예시 프롬프트 보기</summary><div class="body">
-        <div class="prompt"><code>GitHub Pages로 웹페이지를 배포했는데 주소에 들어가면 404 페이지가 떠. 저장소는 Public이고, Settings → Pages에서 main 브랜치와 / (root)를 골랐어. 올린 파일 이름은 index.html이야. 초보자가 확인할 순서대로 원인을 알려 줘.</code></div>
-        <p style="margin:6px 0 0;font-size:.9rem;color:var(--sub)">자주 있는 원인: 아직 배포 중(1~2분 기다리기) · 파일 이름 대소문자(Index.html) · 파일을 폴더째 올려 경로가 달라짐</p>
       </div></details>
     </div>
   </div>
