@@ -594,7 +594,7 @@ df.<span class="fn">to_excel</span>(<span class="st">"직원명단_인상안.xls
   <div class="block">
     <span class="tag ex">💡 예제 2 — 생활 문제: 우리 반 방명록 만들기 (Flask + Copilot)</span>
     <p><b>생활 문제</b> — 수업이 끝날 때 “오늘 배운 것 한마디”를 모아 보고 싶습니다. 종이 대신 <b>웹페이지 방명록</b>을 만들어, 이름과 한마디를 남기면 아래 목록에 바로 쌓이게 합니다. 파이썬 <b>Flask</b>로 내 컴퓨터에 작은 웹 서버를 띄우고, 코드는 Copilot에게 맡깁니다.</p>
-    <div class="note"><b>코랩이 아니라 VS Code에서</b> Flask는 <b>내 컴퓨터에서 웹 서버</b>를 띄우는 프로그램이라, 코랩이 아닌 <b>VS Code</b>에서 실행합니다. 터미널에서 먼저 <code>pip install flask</code>로 설치하세요.</div>
+    <div class="note"><b>준비</b> 터미널에서 먼저 <code>pip install flask</code>로 설치하세요.</div>
     <p style="margin:14px 0 6px"><b>① Copilot Agent에게 요청하기</b></p>
     <div class="prompt"><code>Flask로 방명록 웹페이지 app.py를 만들어 줘.
 이름과 한마디를 입력하고 [남기기]를 누르면 아래 목록에 최신 글이 위로 쌓이게 하고,
@@ -651,42 +651,6 @@ PAGE = <span class="st">"""
     </figure>
     <div class="note"><b>살펴볼 점</b> 박지훈의 글처럼 <code>&lt;b&gt;</code> 같은 태그를 써도 굵게 바뀌지 않고 <b>글자 그대로</b> 보입니다. Flask 템플릿이 입력값을 안전하게 바꿔 주기 때문입니다. 또 글을 리스트에 저장했기 때문에 <b>서버를 끄면 글이 사라집니다</b> — “파일(guestbook.txt)에 저장해서 서버를 다시 켜도 남게 해 줘”라고 Copilot에게 이어서 요청해 보세요.</div>
     <div class="note"><b>친구와 함께 써 보기</b> <code>app.run(host="0.0.0.0", debug=True)</code>로 실행하면 같은 와이파이의 친구가 <code>http://내 PC의 IP:5000</code>으로 들어와 글을 남길 수 있습니다. (수업 네트워크 · 방화벽 설정에 따라 안 될 수 있습니다) 서버를 끄려면 터미널에서 <code>Ctrl + C</code>.</div>
-  </div>
-  <div class="block">
-    <span class="tag lab">✏️ 실습문제</span>
-    <div class="lab-box ai-lab">
-      <h4>🤖 AI 실습 5-1. 근속 5년 이상 직원 찾기</h4>
-      <div class="req">Copilot Chat에게 “입사일로 2026년 기준 <b>근속연수</b> 열을 만들고, 근속 5년 이상인 직원을 근속연수가 긴 순서로 보여 줘”라고 요청해 보세요. 결과 인원이 맞는지 원본 표의 입사일로 확인하세요.</div>
-      <details class="answer"><summary>정답 · 코드 보기</summary><div class="body">
-<pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
-
-df = pd.<span class="fn">read_excel</span>(<span class="st">"직원명단.xlsx"</span>)
-df[<span class="st">"입사일"</span>] = pd.<span class="fn">to_datetime</span>(df[<span class="st">"입사일"</span>])        <span class="cm"># 날짜 형식으로 바꾸기</span>
-df[<span class="st">"근속연수"</span>] = <span class="nu">2026</span> - df[<span class="st">"입사일"</span>].dt.year       <span class="cm"># 2026년 기준 근속연수</span>
-
-long = df[df[<span class="st">"근속연수"</span>] &gt;= <span class="nu">5</span>]                     <span class="cm"># 조건 검색(필터링)</span>
-long = long.<span class="fn">sort_values</span>(<span class="st">"근속연수"</span>, ascending=False)
-<span class="fn">print</span>(long[[<span class="st">"이름"</span>, <span class="st">"부서"</span>, <span class="st">"입사일"</span>, <span class="st">"근속연수"</span>]])
-<span class="fn">print</span>(<span class="st">"근속 5년 이상:"</span>, <span class="fn">len</span>(long), <span class="st">"명"</span>)</code></pre>
-        <div class="result"><b>실행 결과</b>
-     이름    부서        입사일  근속연수
-11  오세훈   개발팀 2016-02-01    10
-6   조현우   영업팀 2017-04-03     9
-19  배성민   재무팀 2017-10-16     9
-2   박지훈   개발팀 2018-01-08     8
-1   이서연   인사팀 2019-07-15     7
-14  권나연  디자인팀 2019-05-13     7
-13  신동현   영업팀 2020-11-23     6
-4   정우진   재무팀 2020-09-01     6
-9   임서준  마케팅팀 2020-03-09     6
-15  황준호   개발팀 2020-06-29     6
-0   김민준   영업팀 2021-03-02     5
-5   강하은   개발팀 2021-11-15     5
-17  송민재   총무팀 2021-07-19     5
-근속 5년 이상: 13 명</div>
-        <p style="margin:6px 0 0;font-size:.9rem;color:var(--sub)">여기서는 연도만 빼서 계산했습니다. 입사 “일”까지 따져 기준일을 2026-01-01로 잡으면 2021년 입사자(김민준 · 강하은 · 송민재)는 아직 만 5년이 안 됩니다. 기준을 정확히 말해 주는 것이 좋은 프롬프트입니다.</p>
-      </div></details>
-    </div>
   </div>
 </section>
 
