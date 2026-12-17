@@ -644,6 +644,46 @@ app = <span class="fn">Flask</span>(__name__)<span class="cm">  # Flask 앱 생�
   
 
   
+  <div class="block">
+    <span class="tag concept">🚀 Vercel로 배포하기</span>
+    <p>내 컴퓨터(<code>127.0.0.1</code>)에서만 보이던 사진 서버를 <b>Vercel</b>에 올리면 누구나 인터넷 주소로 접속할 수 있습니다. GitHub에 올린 <code>photo-gallery</code> 저장소를 Vercel에서 가져와(Import) 배포합니다.</p>
+    <table>
+      <tr><th style="width:22%">단계</th><th>하는 일</th></tr>
+      <tr><td>① requirements.txt</td><td><code>app.py</code> 옆에 <code>requirements.txt</code>를 만들고 <code>Flask</code> 한 줄을 적음 — 이 파일이 있어야 Vercel이 <b>Flask 앱</b>으로 알아봄</td></tr>
+      <tr><td>② public 폴더</td><td><code>static</code> 폴더를 <code>public/static</code>으로 옮김 — Vercel은 사진·CSS 같은 정적 파일을 <code>public</code> 폴더에서 내보냄</td></tr>
+      <tr><td>③ app.py 첫 줄</td><td>정적 폴더 위치를 <code>public/static</code>으로 알려 줌 (내 컴퓨터에서도 그대로 동작)</td></tr>
+      <tr><td>④ vercel.json</td><td>갤러리의 <code>os.listdir()</code>이 사진 폴더를 읽을 수 있게 사진 파일을 함수에 포함</td></tr>
+      <tr><td>⑤ 다시 배포</td><td><code>git push</code> → Vercel이 자동으로 다시 배포 → <code>/</code>와 <code>/gallery</code> 확인</td></tr>
+    </table>
+<pre><code>photo-gallery/
+├── <span class="kw">public/</span>
+│   └── static/
+│       ├── photos/
+│       └── spring_cafe.jpg
+├── <span class="kw">templates/</span>
+│   ├── gallery.html
+│   └── index.html
+├── app.py
+├── <span class="st">requirements.txt</span>
+└── <span class="st">vercel.json</span></code></pre>
+<pre><code><span class="cm"># requirements.txt</span>
+Flask</code></pre>
+<pre><code><span class="cm"># app.py — Flask 앱을 만드는 줄만 바꿈</span>
+app = <span class="fn">Flask</span>(__name__, static_folder=<span class="st">"public/static"</span>, static_url_path=<span class="st">"/static"</span>)</code></pre>
+<pre><code><span class="cm">// vercel.json</span>
+{
+  <span class="st">"functions"</span>: {
+    <span class="st">"app.py"</span>: {
+      <span class="st">"includeFiles"</span>: <span class="st">"public/static/photos/**"</span>
+    }
+  }
+}</code></pre>
+<pre><code>git add .
+git commit -m <span class="st">"Vercel 배포 설정 (requirements.txt, public 폴더)"</span>
+git push</code></pre>
+    <div class="note"><b>배포했는데 404가 나올 때</b> 「This page doesn't exist · 404 NOT_FOUND」가 보이면 대부분 <code>requirements.txt</code>가 없어 Vercel이 Flask 앱을 찾지 못한 경우입니다. 파일을 추가해 다시 push하고, Vercel 프로젝트의 <span style="font-weight:700">Deployments → Build Logs</span>와 <span style="font-weight:700">Logs</span>에서 오류를 확인하세요. 주소는 <code>static</code> 그대로라서 템플릿의 <code>url_for('static', ...)</code> 코드는 고치지 않아도 됩니다.</div>
+  </div>
+
 </section>
 
   <div class="pnav"><button class="pn next" data-go="2">PART 2 웹 크롤링 →</button></div>
