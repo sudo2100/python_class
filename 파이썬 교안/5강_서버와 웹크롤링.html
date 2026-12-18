@@ -175,14 +175,13 @@
   <div class="inner">
     <p class="kicker">ChatGPT &amp; 파이썬 기초 프로그래밍</p>
     <h1>5강 · 서버와 웹크롤링</h1>
-    <p>Flask로 웹 서버를 만들고, requests · BeautifulSoup으로 웹 데이터를 수집해 정규표현식으로 다듬기</p>
+    <p>Flask로 웹 서버를 만들고, requests · BeautifulSoup으로 웹 데이터 수집하기</p>
     <div class="meta">
       <span>👥 대상: 일반인 입문자</span>
       <span>🐍 Python 3.x</span>
       <span>🌐 Flask 웹 서버</span>
       <span>🕸️ requests · BeautifulSoup</span>
-      <span>🔎 정규표현식</span>
-      <span>🧩 11개 모듈</span>
+      <span>🧩 7개 모듈</span>
       <span>✍️ 예제 · 실습(정답 포함)</span>
     </div>
   </div>
@@ -190,7 +189,7 @@
 
 <div class="wrap">
 
-<div class="tab-nav" role="tablist"><button class="tab" data-ch="1" role="tab"><span class="tno">PART 1</span>Flask 웹 서버</button><button class="tab" data-ch="2" role="tab"><span class="tno">PART 2</span>웹 크롤링</button><button class="tab" data-ch="3" role="tab"><span class="tno">PART 3</span>정규 표현식(Regular Expression)</button></div>
+<div class="tab-nav" role="tablist"><button class="tab" data-ch="1" role="tab"><span class="tno">PART 1</span>Flask 웹 서버</button><button class="tab" data-ch="2" role="tab"><span class="tno">PART 2</span>웹 크롤링</button></div>
 
 <div class="panel" id="c1" data-ch="1">
   <div class="chapter"><div class="eye">Part 1</div><h2>PART 1 · Flask 웹 서버</h2></div>
@@ -984,17 +983,17 @@ soup = <span class="fn">BeautifulSoup</span>(response.text, <span class="st">"ht
 <span class="fn">print</span>(soup.title)
 
 <span class="cm"># 첫 번째 ul 요소 선택</span>
-first_ul = soup.<span class="fn">select_one</span>(<span class="st">"ul.slc-service"</span>)
-<span class="cm"># print(first_ul.text)</span>
+menu = soup.<span class="fn">select_one</span>(<span class="st">"ul.slc-service"</span>)
+<span class="cm"># print(menu.text)</span>
 
 <span class="cm"># 첫 번째 ul 요소의 모든 li 텍스트 출력</span>
-<span class="fn">print</span>([li.text <span class="kw">for</span> li <span class="kw">in</span> first_ul.<span class="fn">select</span>(<span class="st">"li"</span>)])<span class="cm">  #리스트 </span>
-<span class="fn">print</span>(first_ul.<span class="fn">select</span>(<span class="st">"li"</span>)[<span class="nu">0</span>].text)
-<span class="fn">print</span>(first_ul.<span class="fn">select</span>(<span class="st">"li"</span>)[<span class="nu">-1</span>].text)
+<span class="fn">print</span>([li.text <span class="kw">for</span> li <span class="kw">in</span> menu.<span class="fn">select</span>(<span class="st">"li"</span>)])<span class="cm">  #리스트 </span>
+<span class="fn">print</span>(menu.<span class="fn">select</span>(<span class="st">"li"</span>)[<span class="nu">0</span>].text)
+<span class="fn">print</span>(menu.<span class="fn">select</span>(<span class="st">"li"</span>)[<span class="nu">-1</span>].text)
 <span class="fn">print</span>(<span class="st">"-----------------------"</span>)
 
 <span class="cm"># 첫 번째 ul 요소의 모든 li 텍스트 출력 (find_all 사용)</span>
-all_li = first_ul.<span class="fn">find_all</span>(<span class="st">"li"</span>)
+all_li = menu.<span class="fn">find_all</span>(<span class="st">"li"</span>)
 <span class="kw">for</span> li <span class="kw">in</span> all_li:
     <span class="fn">print</span>(li.text)</code></pre>
     <div class="result"><b>실행 결과</b>
@@ -1018,9 +1017,21 @@ all_li = first_ul.<span class="fn">find_all</span>(<span class="st">"li"</span>)
     <table>
       <tr><th style="width:38%">코드</th><th>하는 일</th></tr>
       <tr><td><code>soup.select_one("ul.slc-service")</code></td><td>class가 <code>slc-service</code>인 <code>ul</code> 중 <b>첫 번째</b> 하나 선택 (「전체」 탭의 메뉴 묶음)</td></tr>
-      <tr><td><code>[li.text for li in first_ul.select("li")]</code></td><td>그 안의 모든 <code>li</code> 글자를 <b>리스트</b>로 모으기 (리스트 컴프리헨션)</td></tr>
+      <tr><td><code>[li.text for li in menu.select("li")]</code></td><td>그 안의 모든 <code>li</code> 글자를 <b>리스트</b>로 모으기 (리스트 컴프리헨션)</td></tr>
       <tr><td><code>select("li")[0]</code> / <code>[-1]</code></td><td>리스트의 <b>첫 번째</b> / <b>마지막</b> 메뉴</td></tr>
-      <tr><td><code>first_ul.find_all("li")</code></td><td><code>select("li")</code>와 같은 결과 — 태그 이름으로 모두 찾기</td></tr>
+      <tr><td><code>menu.find_all("li")</code></td><td><code>select("li")</code>와 같은 결과 — 태그 이름으로 모두 찾기</td></tr>
+    </table>
+    <p><b>링크 주소(href) 꺼내기</b> — 글자뿐 아니라 태그의 <b>속성 값</b>도 꺼낼 수 있습니다. 메뉴의 <code>a</code> 태그에서 <code>href</code>(이동할 주소)를 읽어 봅니다.</p>
+<pre><code>menu = soup.<span class="fn">select_one</span>(<span class="st">"ul.slc-service"</span>)
+<span class="cm"># print(menu)</span>
+menu_link = soup.<span class="fn">select_one</span>(<span class="st">"ul.slc-service li a"</span>)
+<span class="fn">print</span>(menu_link[<span class="st">"href"</span>])</code></pre>
+    <div class="result"><b>실행 결과</b>
+//yeyak.seoul.go.kr</div>
+    <table>
+      <tr><th style="width:38%">코드</th><th>하는 일</th></tr>
+      <tr><td><code>select_one("ul.slc-service li a")</code></td><td>메뉴 묶음 안 <code>li</code> 안의 <b>첫 번째 링크</b>(<code>a</code> 태그) — 띄어쓰기는 “안에 있는” 태그</td></tr>
+      <tr><td><code>menu_link["href"]</code></td><td>태그의 <b>속성 값</b>을 딕셔너리처럼 대괄호로 꺼내기 → 공공서비스예약의 주소</td></tr>
     </table>
     <div class="note"><b>사이트 구조는 바뀔 수 있어요</b> 홈페이지가 개편되면 class 이름이 달라져 코드가 동작하지 않을 수 있습니다. 결과가 <code>None</code>이거나 오류가 나면 F12로 지금 구조를 다시 확인하고 선택자를 고치세요. 메뉴 글자 앞뒤에 빈칸·줄바꿈이 섞여 나오면 <code>li.text.strip()</code>을 쓰면 됩니다.</div>
   </div>
@@ -1155,257 +1166,7 @@ blocks = soup.<span class="fn">select</span>(<span class="st">"ul.display-conten
   </div>
 </section>
 
-  <div class="pnav"><button class="pn prev" data-go="1">← PART 1 Flask 웹 서버</button><button class="pn next" data-go="3">PART 3 정규 표현식(Regular Expression) →</button></div>
-</div>
-
-<div class="panel" id="c3" data-ch="3">
-  <div class="chapter"><div class="eye">Part 3</div><h2>PART 3 · 정규 표현식(Regular Expression)</h2></div>
-  <nav class="toc">
-    <h2>📚 PART 3 정규 표현식(Regular Expression) 목차</h2>
-    <ol>
-      <li value="1"><a href="#r-m1">정규표현식이란?</a></li>
-      <li value="2"><a href="#r-m2">정규식 패턴과 메타문자</a></li>
-      <li value="3"><a href="#r-m3">re 모듈과 match 객체</a></li>
-      <li value="4"><a href="#r-m4">유효성 검사 (fullmatch)</a></li>
-    </ol>
-  </nav>
-
-<section class="module" id="r-m1">
-  <div class="mod-head"><div class="mod-num">1</div><h2>정규표현식이란?</h2></div>
-  <div class="block">
-    <span class="tag goal">🎯 학습목표</span>
-    <div class="goal-box"><ul>
-      <li>정규표현식(Regular Expression)이 <b>문자열의 패턴을 찾고·검사하고·바꾸는 도구</b>임을 이해한다.</li>
-      <li>정규표현식이 실제로 어디에 쓰이는지 활용 분야를 안다.</li>
-    </ul></div>
-  </div>
-  <div class="block">
-    <span class="tag concept">📖 개념 및 설명</span>
-    <p><b class="hl">정규표현식</b>은 문자열에서 <b>특정 패턴</b>을 찾거나, 형식이 맞는지 검사하거나, 다른 문자열로 바꾸는 데 사용하는 표현식입니다. 짧은 규칙만으로 복잡한 문자열 처리를 할 수 있어 강력합니다.</p>
-    <table>
-      <tr><th>활용 분야</th><th>예</th></tr>
-      <tr><td>형식 검사</td><td>입력한 값이 <b>이메일 형식</b>인지 확인</td></tr>
-      <tr><td>추출</td><td>긴 글 속에서 <b>전화번호만 추출</b></td></tr>
-      <tr><td>필터링</td><td>문자열에서 <b>숫자만 골라내기</b></td></tr>
-      <tr><td>치환</td><td>특정 <b>단어를 다른 단어로 바꾸기</b></td></tr>
-    </table>
-    <div class="note"><b>어렵게 느껴진다면?</b> 정규식은 처음엔 암호처럼 보입니다. 이 단원에서는 <b>자주 쓰는 패턴 몇 개</b>부터 익히고, 필요할 때 패턴 표를 찾아보며 조금씩 넓혀 갑니다.</div>
-  </div>
-  
-</section>
-
-<section class="module" id="r-m2">
-  <div class="mod-head"><div class="mod-num">2</div><h2>정규식 패턴과 메타문자</h2></div>
-  <div class="block">
-    <span class="tag goal">🎯 학습목표</span>
-    <div class="goal-box"><ul>
-      <li>자주 사용하는 정규식 패턴을 표로 익힌다.</li>
-      <li><b>메타문자</b>(특수한 의미를 가진 기호)의 뜻을 이해한다.</li>
-    </ul></div>
-  </div>
-  <div class="block">
-    <span class="tag concept">📖 자주 사용하는 정규식</span>
-    <p><code>^</code>는 시작, <code>$</code>는 끝을 뜻합니다. 이 둘 사이에 조건을 넣어 <b>문자열 전체가 그 형식인지</b> 검사합니다.</p>
-    <table>
-      <tr><th>표현식</th><th>설명</th></tr>
-      <tr><td><code>^</code></td><td>정규식(문자열)의 시작</td></tr>
-      <tr><td><code>$</code></td><td>정규식(문자열)의 끝</td></tr>
-      <tr><td><code>^[0-9]*$</code></td><td>숫자로만 이루어짐</td></tr>
-      <tr><td><code>^[a-zA-Z]*$</code></td><td>영문 대·소문자로만 이루어짐</td></tr>
-      <tr><td><code>^[가-힣]*$</code></td><td>한글로만 이루어짐</td></tr>
-      <tr><td><code>^01[016789]-\d{3,4}-\d{4}$</code></td><td>휴대폰 번호</td></tr>
-      <tr><td><code>^\d{6}-[1-4]\d{6}$</code></td><td>주민등록번호</td></tr>
-    </table>
-  </div>
-  <div class="block">
-    <span class="tag concept">📖 정규식에 사용되는 메타문자</span>
-    <p><b class="hl">메타문자</b>는 문자 그대로가 아니라 <b>특별한 의미</b>를 갖는 기호입니다.</p>
-    <table>
-      <tr><th>메타문자</th><th>설명 (사용 예)</th></tr>
-      <tr><td><code>[ ]</code></td><td>대괄호 안의 문자들 중 하나와 일치 — <code>[abc]</code></td></tr>
-      <tr><td><code>-</code></td><td>문자의 범위를 지정하는 하이픈 — <code>[1-4]</code>, <code>[a-z]</code></td></tr>
-      <tr><td><code>^</code></td><td>대괄호 안에서는 부정(제외) — <code>[^0-9]</code>(숫자가 아닌 것)</td></tr>
-      <tr><td><code>*</code> / <code>+</code></td><td><code>*</code>: 0번 이상 반복, <code>+</code>: 1번 이상 반복</td></tr>
-      <tr><td><code>{m}</code></td><td>반복 횟수 — <code>{3}</code>(3개), <code>{3,4}</code>(3~4개)</td></tr>
-      <tr><td><code>( )</code></td><td>소괄호는 그룹(서브 패턴)을 만들 때 사용</td></tr>
-      <tr><td><code>\d</code></td><td>숫자 — <code>[0-9]</code>와 같음</td></tr>
-      <tr><td><code>\w</code></td><td>알파벳·숫자·밑줄(_)</td></tr>
-      <tr><td><code>\s</code></td><td>공백 문자(스페이스, 탭 등)</td></tr>
-    </table>
-    <div class="note"><b>* 과 + 의 차이</b> <code>a*</code>는 a가 <b>없어도</b> 통과(0번 이상), <code>a+</code>는 a가 <b>최소 1번</b> 있어야 통과합니다.</div>
-  </div>
-</section>
-
-<section class="module" id="r-m3">
-  <div class="mod-head"><div class="mod-num">3</div><h2>re 모듈과 match 객체</h2></div>
-  <div class="block">
-    <span class="tag goal">🎯 학습목표</span>
-    <div class="goal-box"><ul>
-      <li>파이썬 내장 <code>re</code> 모듈의 주요 함수를 사용할 수 있다.</li>
-      <li><code>match()</code>와 <code>search()</code>의 차이를 이해한다.</li>
-      <li>매치 결과(match 객체)에서 값·위치를 꺼낼 수 있다.</li>
-    </ul></div>
-  </div>
-  <div class="block">
-    <span class="tag concept">📖 re 모듈 주요 함수</span>
-    <p>정규표현식은 파이썬 내장 <code>re</code> 모듈로 사용합니다. 먼저 <code>import re</code>가 필요합니다.</p>
-    <table>
-      <tr><th>메서드</th><th>기능</th></tr>
-      <tr><td><code>re.match()</code></td><td>문자열 <b>처음부터</b> 패턴이 맞는지 검사</td></tr>
-      <tr><td><code>re.search()</code></td><td>문자열 <b>어디든</b> 패턴이 있으면 반환</td></tr>
-      <tr><td><code>re.findall()</code></td><td>패턴에 맞는 <b>모든 값</b>을 리스트로 반환</td></tr>
-      <tr><td><code>re.finditer()</code></td><td>패턴에 맞는 결과를 <b>반복자(iterator)</b>로 반환</td></tr>
-      <tr><td><code>re.sub()</code></td><td>패턴을 찾아 다른 문자열로 <b>치환</b></td></tr>
-    </table>
-  </div>
-  <div class="block">
-    <span class="tag ex">💡 예제 — re 모듈 함수 사용</span>
-    <pre><code><span class="kw">import</span> re
-
-<span class="cm"># match() : 문자열의 "처음"부터 패턴이 맞는지</span>
-m = re.<span class="fn">match</span>(<span class="st">'[a-z]+'</span>, <span class="st">'korea'</span>)
-<span class="fn">print</span>(m.<span class="fn">group</span>())        <span class="cm"># korea</span>
-
-<span class="cm"># search() : 문자열 "어디든" 패턴이 있으면 반환</span>
-s = re.<span class="fn">search</span>(<span class="st">'\d+'</span>, <span class="st">'abc123def'</span>)
-<span class="fn">print</span>(s.<span class="fn">group</span>())        <span class="cm"># 123</span>
-
-<span class="cm"># findall() : 패턴에 맞는 "모든" 값을 리스트로</span>
-nums = re.<span class="fn">findall</span>(<span class="st">'\d+'</span>, <span class="st">'a1 b22 c333'</span>)
-<span class="fn">print</span>(nums)             <span class="cm"># ['1', '22', '333']</span>
-
-<span class="cm"># sub() : 패턴을 찾아 다른 문자열로 치환</span>
-<span class="fn">print</span>(re.<span class="fn">sub</span>(<span class="st">'\d'</span>, <span class="st">'*'</span>, <span class="st">'a1b2c3'</span>))   <span class="cm"># a*b*c*</span></code></pre>
-    <div class="result"><b>실행 결과</b>
-korea
-123
-['1', '22', '333']
-a*b*c*</div>
-  </div>
-  <div class="block">
-    <span class="tag concept">📖 match() 와 search() 비교</span>
-    <table>
-      <tr><th>구분</th><th>match()</th><th>search()</th></tr>
-      <tr><td>검색 위치</td><td>문자열의 <b>처음</b>부터 일치 여부</td><td>문자열 <b>전체</b>를 탐색</td></tr>
-      <tr><td>중간에 패턴이 있으면</td><td>처음이 아니면 <b>None</b></td><td>처음 일치하는 것을 <b>반환</b></td></tr>
-    </table>
-  </div>
-  <div class="block">
-    <span class="tag concept">📖 match 객체의 주요 메서드</span>
-    <p><code>match()</code>·<code>search()</code>가 성공하면 <b>match 객체</b>를 돌려줍니다. 여기서 값과 위치를 꺼냅니다.</p>
-    <table>
-      <tr><th>메서드</th><th>기능</th></tr>
-      <tr><td><code>group()</code></td><td>매치된 문자열을 반환</td></tr>
-      <tr><td><code>start()</code></td><td>매치된 문자열의 시작 위치</td></tr>
-      <tr><td><code>end()</code></td><td>매치된 문자열의 끝 위치</td></tr>
-      <tr><td><code>span()</code></td><td>(시작, 끝) 위치를 튜플로 반환</td></tr>
-    </table>
-    <pre><code><span class="kw">import</span> re
-
-m = re.<span class="fn">search</span>(<span class="st">'\d+'</span>, <span class="st">'abc123def'</span>)
-<span class="fn">print</span>(m.<span class="fn">group</span>())   <span class="cm"># 123      매치된 문자열</span>
-<span class="fn">print</span>(m.<span class="fn">start</span>())   <span class="cm"># 3        시작 위치</span>
-<span class="fn">print</span>(m.<span class="fn">end</span>())     <span class="cm"># 6        끝 위치</span>
-<span class="fn">print</span>(m.<span class="fn">span</span>())    <span class="cm"># (3, 6)   (시작, 끝) 튜플</span></code></pre>
-    <div class="result"><b>실행 결과</b>
-123
-3
-6
-(3, 6)</div>
-  </div>
-</section>
-
-<section class="module" id="r-m4">
-  <div class="mod-head"><div class="mod-num">4</div><h2>유효성 검사 (fullmatch)</h2></div>
-  <div class="block">
-    <span class="tag goal">🎯 학습목표</span>
-    <div class="goal-box"><ul>
-      <li><code>fullmatch()</code>로 <b>문자열 전체가 형식에 맞는지</b> 검사할 수 있다.</li>
-      <li>이메일·휴대폰·주민등록번호 형식 검사를 구현할 수 있다.</li>
-    </ul></div>
-  </div>
-  <div class="block">
-    <span class="tag concept">📖 fullmatch() — 전체 일치 검사</span>
-    <p><code>re.fullmatch(패턴, 문자열)</code>은 <b>문자열 전체</b>가 패턴과 정확히 일치할 때만 match 객체를 돌려줍니다. 형식이 맞으면 참, 아니면 <code>None</code>이므로 <code>if</code>로 판단합니다.</p>
-    <div class="note"><b>r'...' (raw 문자열)</b> 정규식에는 <code>\d</code> 처럼 역슬래시가 많이 쓰입니다. 문자열 앞에 <code>r</code>을 붙이면 역슬래시를 그대로 전달해 오류를 줄일 수 있습니다.</div>
-  </div>
-  <div class="block">
-    <span class="tag ex">💡 예제 — 이메일·휴대폰·주민번호 검사</span>
-    <pre><code><span class="kw">import</span> re
-
-<span class="cm"># 휴대폰 번호 검사</span>
-phone = <span class="st">"010-1234-5678"</span>
-<span class="kw">if</span> re.<span class="fn">fullmatch</span>(r<span class="st">'01[016789]-\d{3,4}-\d{4}'</span>, phone):
-    <span class="fn">print</span>(<span class="st">"올바른 휴대폰 번호입니다."</span>)
-
-<span class="cm"># 주민등록번호 검사</span>
-jumin = <span class="st">"900101-1234567"</span>
-<span class="fn">print</span>(<span class="fn">bool</span>(re.<span class="fn">fullmatch</span>(r<span class="st">'\d{6}-[1-4]\d{6}'</span>, jumin)))   <span class="cm"># True</span>
-
-<span class="cm"># fullmatch() : 문자열 "전체"가 패턴과 일치하는지 검사</span>
-<span class="st">'''[a-zA-Z0-9._%+-]+: @ 앞부분. 영문, 숫자, ., _, %, +, -를 한 글자 이상 허용
-@: 이메일의 @ 기호
-[a-zA-Z0-9.-]+: 도메인 이름. 예: naver, google, my-site
-\.: 실제 마침표 .
-정규표현식에서 .은 아무 문자 하나를 뜻하므로, 마침표 자체는 \.로 표현합니다.
-[a-zA-Z]{2,}: 최상위 도메인. 영문 2글자 이상. 예: com, kr, net'''</span>
-email = <span class="st">"hong@naver.com"</span>
-<span class="kw">if</span> re.<span class="fn">fullmatch</span>(r<span class="st">'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'</span>, email):
-    <span class="fn">print</span>(<span class="st">"올바른 이메일 형식입니다."</span>)
-<span class="kw">else</span>:
-    <span class="fn">print</span>(<span class="st">"이메일 형식이 아닙니다."</span>)</code></pre>
-    <div class="result"><b>실행 결과</b>
-올바른 휴대폰 번호입니다.
-True
-올바른 이메일 형식입니다.</div>
-  </div>
-  <div class="block">
-    <span class="tag lab">✏️ 실습문제</span>
-    <div class="lab-box">
-      <h4>실습 4-1. 비밀번호 형식 검사</h4>
-      <div class="req">사용자에게 비밀번호를 입력받아, <b>영문 또는 숫자로 8자 이상</b>이면 "사용 가능", 아니면 안내 메시지를 출력하세요. <span style="color:var(--sub)">(힌트: <code>[a-zA-Z0-9]{8,}</code>)</span></div>
-      <details class="answer"><summary>정답 보기</summary><div class="body">
-        <pre><code><span class="kw">import</span> re
-
-pw = <span class="fn">input</span>(<span class="st">"비밀번호를 입력하세요: "</span>)
-<span class="cm"># 영문 또는 숫자, 8자 이상인지 검사</span>
-<span class="kw">if</span> re.<span class="fn">fullmatch</span>(r<span class="st">'[a-zA-Z0-9]{8,}'</span>, pw):
-    <span class="fn">print</span>(<span class="st">"사용 가능한 비밀번호입니다."</span>)
-<span class="kw">else</span>:
-    <span class="fn">print</span>(<span class="st">"영문 또는 숫자로 8자 이상 입력하세요."</span>)</code></pre>
-      </div></details>
-    </div>
-  </div>
-  
-  <div class="block">
-    <span class="tag ex">💡 예제 — findall()과 sub() 활용</span>
-    <p><code>findall()</code>로 <b>패턴에 맞는 값을 한꺼번에 추출</b>하고, <code>sub()</code>로 <b>원하는 문자열로 치환(마스킹)</b>합니다.</p>
-<pre><code><span class="cm"># findall 예시</span>
-text = <span class="st">"오늘은 2024-06-01입니다. 내일은 2024-06-02입니다."</span>
-date_pattern = r<span class="st">"\d{4}-\d{2}-\d{2}"</span>
-
-dates = re.<span class="fn">findall</span>(date_pattern, text)
-<span class="fn">print</span>(<span class="st">"날짜 목록:"</span>, dates)
-
-text = <span class="st">"사과 3개, 배 5개, 오렌지 2개"</span>
-fruit_pattern = r<span class="st">"\d+"</span>
-fruit_counts = re.<span class="fn">findall</span>(fruit_pattern, text)
-<span class="fn">print</span>(<span class="st">"과일 개수 목록:"</span>, fruit_counts)
-
-<span class="cm"># sub 예시</span>
-pattern = r<span class="st">"\d{3}-\d{4}-\d{4}"</span>
-text = <span class="st">"내 전화번호는 010-1234-5678입니다."</span>
-masked_text = re.<span class="fn">sub</span>(pattern, <span class="st">"XXX-XXXX-XXXX"</span>, text)
-<span class="fn">print</span>(<span class="st">"마스킹된 텍스트:"</span>, masked_text)</code></pre>
-    <div class="result"><b>실행 결과</b>
-날짜 목록: ['2024-06-01', '2024-06-02']
-과일 개수 목록: ['3', '5', '2']
-마스킹된 텍스트: 내 전화번호는 XXX-XXXX-XXXX입니다.</div>
-    <div class="note"><b>변수 pattern</b> <code>sub()</code>에 쓸 패턴을 미리 <code>pattern = r"\d{3}-\d{4}-\d{4}"</code>로 정의해 두었습니다. 정의하지 않고 쓰면 <code>NameError</code>가 발생합니다.</div>
-  </div>
-</section>
-
-  <div class="pnav"><button class="pn prev" data-go="2">← PART 2 웹 크롤링</button></div>
+  <div class="pnav"><button class="pn prev" data-go="1">← PART 1 Flask 웹 서버</button></div>
 </div>
 
 <footer>
